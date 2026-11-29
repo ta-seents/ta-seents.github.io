@@ -1378,136 +1378,105 @@ a {
 
 
 
-/* =========================================
-   HERO PORTRAIT — BOTTOM FINISH
-   ========================================= */
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+/* ==========================================
+   HERO PORTRAIT — SOFT FADE DESIGN
+   ========================================== */
+
+/* Remove previous decorative lines */
+.hero::after,
+.hero__art::after {
+  content: none !important;
 }
 
-.hero__inner {
-  position: relative;
-  z-index: 1;
+.hero {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .hero__art {
   position: relative;
   isolation: isolate;
+  display: block;
+  width: min(72vw, 19rem);
+  height: auto;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0 auto;
+  padding: 0;
   overflow: visible;
-  padding-bottom: 1.45rem;
-  margin-bottom: 0.35rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-/* Soft glow beneath the portrait */
+/* Soft background illumination */
 .hero__art::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  left: 12%;
-  right: 12%;
-  bottom: 0.45rem;
-  height: 1.55rem;
+  z-index: 0;
+  inset: 10% -12% 5%;
   border-radius: 50%;
   background: radial-gradient(
-    ellipse at center,
-    rgba(0, 245, 175, 0.34) 0%,
-    rgba(0, 190, 210, 0.17) 42%,
-    transparent 76%
+    ellipse at 50% 48%,
+    rgba(0, 245, 175, 0.16) 0%,
+    rgba(28, 112, 139, 0.09) 42%,
+    transparent 72%
   );
-  filter: blur(11px);
+  filter: blur(25px);
   pointer-events: none;
 }
 
-/* Illuminated line beneath the image */
-.hero__art::after {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 0.92rem;
-  width: min(118%, 27rem);
-  height: 2px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 245, 175, 0.28) 14%,
-    rgba(40, 255, 210, 0.95) 50%,
-    rgba(74, 170, 255, 0.35) 86%,
-    transparent 100%
-  );
-
-  box-shadow:
-    0 0 7px rgba(40, 255, 210, 0.65),
-    0 0 19px rgba(0, 220, 190, 0.28);
-
-  pointer-events: none;
-}
-
-/* Preserve the complete original photograph */
+/* Natural portrait with a fading bottom edge */
 .hero__art img {
   position: relative;
   z-index: 1;
   display: block;
   width: 100%;
-  height: auto;
+  height: auto !important;
   max-width: 100%;
   max-height: none;
   object-fit: contain;
-  object-position: center bottom;
-}
+  object-position: center top;
+  filter: drop-shadow(
+    0 1rem 1.75rem rgba(0, 0, 0, 0.18)
+  );
 
-/* Full-width divider beneath the hero */
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
-
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 245, 175, 0.16) 10%,
-    rgba(0, 245, 175, 0.72) 50%,
-    rgba(80, 165, 255, 0.18) 90%,
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 79%,
+    rgba(0, 0, 0, 0.94) 85%,
+    rgba(0, 0, 0, 0.66) 91%,
+    rgba(0, 0, 0, 0.2) 97%,
     transparent 100%
   );
 
-  box-shadow: 0 0 15px rgba(0, 245, 175, 0.18);
-  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 79%,
+    rgba(0, 0, 0, 0.94) 85%,
+    rgba(0, 0, 0, 0.66) 91%,
+    rgba(0, 0, 0, 0.2) 97%,
+    transparent 100%
+  );
 }
 
 /* Desktop */
 @media (min-width: 62rem) {
   .hero__art {
-    height: min(72svh, 42rem);
-    padding-bottom: 1.45rem;
-    margin-bottom: 0;
+    width: min(34vw, 25rem);
+    height: auto;
+    flex: 0 1 34%;
+    align-self: flex-end;
+    margin: 0;
   }
 
   .hero__art img {
     width: 100%;
-    height: 100%;
-    max-height: 100%;
+    height: auto !important;
+    max-height: none;
     object-fit: contain;
-    object-position: center bottom;
-  }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .hero__art::before,
-  .hero__art::after,
-  .hero::after {
-    animation: none;
-    transition: none;
+    object-position: center top;
   }
 }
