@@ -1375,3 +1375,109 @@ a {
     object-position: center bottom;
   }
 }
+
+
+
+
+/* ==========================================
+   HERO PORTRAIT — SOFT FADE DESIGN
+   ========================================== */
+
+/* Remove previous decorative lines */
+.hero::after,
+.hero__art::after {
+  content: none !important;
+}
+
+.hero {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero__art {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: min(72vw, 19rem);
+  height: auto;
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Soft background illumination */
+.hero__art::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 10% -12% 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(0, 245, 175, 0.16) 0%,
+    rgba(28, 112, 139, 0.09) 42%,
+    transparent 72%
+  );
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+/* Natural portrait with a fading bottom edge */
+.hero__art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-width: 100%;
+  max-height: none;
+  object-fit: contain;
+  object-position: center top;
+  filter: drop-shadow(
+    0 1rem 1.75rem rgba(0, 0, 0, 0.18)
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 79%,
+    rgba(0, 0, 0, 0.94) 85%,
+    rgba(0, 0, 0, 0.66) 91%,
+    rgba(0, 0, 0, 0.2) 97%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 79%,
+    rgba(0, 0, 0, 0.94) 85%,
+    rgba(0, 0, 0, 0.66) 91%,
+    rgba(0, 0, 0, 0.2) 97%,
+    transparent 100%
+  );
+}
+
+/* Desktop */
+@media (min-width: 62rem) {
+  .hero__art {
+    width: min(34vw, 25rem);
+    height: auto;
+    flex: 0 1 34%;
+    align-self: flex-end;
+    margin: 0;
+  }
+
+  .hero__art img {
+    width: 100%;
+    height: auto !important;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+
