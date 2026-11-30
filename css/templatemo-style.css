@@ -1,19 +1,11 @@
-/*
- * Ta-Seen portfolio — optimized custom stylesheet
- * Mobile-first. Replaces the custom rules previously in templatemo-style.css
- * and the inline style blocks for the showcase, experience and info sections.
- * Keep fontAwesome.css and hero-slider.css loaded before this file.
- */
 
-/* -------------------------------------------------------------------------- */
 /* 1. Design tokens and global foundation                                      */
-/* -------------------------------------------------------------------------- */
 
 :root {
   color-scheme: dark;
 
   --color-main: #032d2f;
-  --color-main-soft: rgba(3, 45, 47, 0.32);
+  --color-main-soft: #032d2f52;
   --color-deep: #040713;
   --color-teal: #006763;
   --color-accent: #158f8b;
@@ -22,7 +14,7 @@
   --color-neon: #3fffd5;
   --color-ink: #1c2740;
   --color-muted: #5b6780;
-  --color-overlay: rgba(0, 0, 0, 0.68);
+  --color-overlay: #000000ad;
 
   --content-width: 72rem;
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
@@ -110,7 +102,7 @@ a {
   display: block;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.78);
+  background: #000000c7;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -242,7 +234,7 @@ a {
 .hero__inner {
   display: flex;
   width: min(100%, 78rem);
-  min-height: min(48rem, calc(100svh - 6rem));
+  /* min-height: min(48rem, calc(100svh - 6rem)); */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -311,11 +303,28 @@ a {
   text-transform: uppercase;
   transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
+.button2{
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.4rem;
+  border: 2px solid var(--color-neon);
+  border-radius: 0.4rem;
+  color: var(--color-neon);
+  background: #00000059;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+
+}
 
 .button:hover {
-  transform: translateY(-2px);
+  /* transform: translateY(-2px); */
   color: var(--color-neon);
-  background: rgba(0, 0, 0, 0.35);
+  background: #00000059;
 }
 
 .hero__art {
