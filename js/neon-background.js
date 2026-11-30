@@ -1,7 +1,4 @@
 /* =============================================================================
-   NEON BACKGROUND
-   Draws glowing dots and turning hexagons on the <canvas id="neon-bg">.
-
    How it works:
      1. createShapes()  decides where every dot and hexagon starts
      2. draw()          paints them
@@ -9,7 +6,6 @@
      4. animate()       repeats steps 2 and 3, about 60 times a second or more
    ========================================================================== */
 
-// Everything is wrapped in a function so these names don't clash with other scripts.
 (() => {
   "use strict";
 
