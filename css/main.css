@@ -669,11 +669,23 @@ h2{
    ========================================================================== */
 .showcase {
   padding: 3rem var(--side-space);
-  color: #1c2740;              /* dark text on this light section */
-  background:
-    radial-gradient(60% 70% at 100% 0%, rgb(56 172 255 / 50%), transparent 50%),
-    radial-gradient(50% 60% at 0% 100%, rgb(67 255 227 / 46%), transparent 50%),
-    #ffffda;
+  color: var(--color-mint);              /* dark text on this light section */
+background:
+  radial-gradient(
+    ellipse 55% 75% at 100% 50%,
+    rgb(56 172 255 / 38%) 0%,
+    rgb(56 172 255 / 22%) 25%,
+    rgb(56 172 255 / 8%) 50%,
+    transparent 100%
+  ),
+  radial-gradient(
+    ellipse 55% 75% at 0% 50%,
+    rgb(67 255 227 / 34%) 0%,
+    rgb(67 255 227 / 19%) 25%,
+    rgb(67 255 227 / 7%) 50%,
+    transparent 100%
+  ),
+  #0f011758;
 }
 
 .showcase__head,
@@ -691,13 +703,10 @@ h2{
   margin-bottom: 2rem;
 }
 
-/* .showcase__head hh {
-  font-size: clamp(1.8rem, 5vw, 3.4rem);
-  line-height: 1.2;
-} */
+
 
 .showcase__head p {
-  color: #4d5871;
+  color: var(--color-mint);
 }
 
 .showcase__pill {
