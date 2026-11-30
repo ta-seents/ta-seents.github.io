@@ -1046,7 +1046,7 @@ h2{
 }
 
 .site-footer__column {min-width: 0;}
-.site-footer__column h1 {font-size: 1.35rem;}
+.site-footer__column h1 {font-size: 1.35rem;margin: 10px 0;}
 .site-footer__column p {max-width: 20rem;}
 
 .site-footer__signature {
@@ -1291,4 +1291,58 @@ h2{
 .ts-contact__status.is-error {
   background: color-mix(in srgb, var(--ts-error) 12%, transparent);
   border: 1px solid var(--ts-error);
+}
+/* ----------------------------------------------------------------
+   5. TWO-COLUMN LAYOUT (desktop only: text left, form right)
+   ---------------------------------------------------------------- */
+.ts-contact {
+  --ts-width-split: 980px;
+}
+
+/* Hidden on phones and small tablets */
+.ts-contact__info {
+  display: none;
+}
+
+.ts-contact__info-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.ts-contact__info-text {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.ts-contact__info-text:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 820px) {
+  .ts-contact__inner {
+    max-width: var(--ts-width-split);
+    grid-template-columns: 1fr 1.2fr;
+    column-gap: 2rem;
+  }
+
+  .ts-contact__info {
+    display: block;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .ts-contact__head {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ts-contact__form {
+    grid-column: 2;
+    grid-row: 2;
+    grid-template-columns: 1fr;
+  }
 }
