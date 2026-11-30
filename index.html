@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Page settings: title, description and the style files -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040713">
@@ -10,7 +11,6 @@
 
   <link rel="icon" type="image/x-icon" href="img/fav.gif">
   <link rel="stylesheet" href="css/fontAwesome.css">
-  <link rel="stylesheet" href="css/hero-slider.css">
   <link rel="stylesheet" href="css/templatemo-style.css">
 </head>
 <body>
@@ -21,6 +21,7 @@
     <canvas id="neon-bg"></canvas>
   </div>
 
+  <!-- ===== HEADER: photo, name, menu, email ===== -->
   <header class="site-header" id="top">
     <div class="site-header__inner">
       <a class="brand" href="#about" aria-label="Ta-Seen Tahmid — home">
@@ -41,6 +42,7 @@
     </div>
   </header>
 
+  <!-- ===== FLOATING WHATSAPP BUTTON: change the number or message in "href" ===== -->
   <a
     class="whatsapp-button"
     href="https://wa.me/8801540355527?text=Hi%2C%20I%20visited%20your%20website."
@@ -48,16 +50,16 @@
     rel="noopener noreferrer"
     aria-label="Contact Ta-Seen on WhatsApp"
   >
-    <span class="whatsapp wp-icon" aria-hidden="true"><i class="fa fa-whatsapp"></i></span>
+    <i class="fa fa-whatsapp" aria-hidden="true"></i>
   </a>
 
   <main id="main-content">
-    <!-- One hero section serves mobile, tablet, and desktop layouts. -->
+    <!-- ===== HERO: greeting, introduction, buttons, photo ===== -->
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="hero__inner">
         <div class="hero__content">
           <p class="hero__greeting">Assalamu 'Alaikum</p>
-          <h1 class="hero__title" id="hero-title">I'm MD. TA-SEEN TAHMID</h1>
+          <h1 class="hero__title" id="hero-title">I'm MD. <span class="no-wrap">TA-SEEN TAHMID</span></h1>
           <p class="hero__description">
             An <strong>independent researcher</strong> with strengths in academic research,
             data analysis, and clear written and verbal communication, complemented by web
@@ -67,38 +69,35 @@
 
           <div class="hero__actions">
             <a class="button" href="#work">Works</a>
-            <a class="button" href="#work">Skills</a>
-            <a class="button2" href="#work">CV</a>
-
-            <!-- Add Demo Site and Fiverr links here when their destination URLs are available. -->
+            <a class="button" href="#expertise">Skills</a>
+            <!-- CV: replace # with your file, for example files/cv.pdf -->
+            <a class="button button--outline" href="#">CV</a>
           </div>
 
-          <!-- Replace each icon placeholder with a link when the profile URL is available. -->
+          <!-- Social links: replace each # with your profile address -->
           <ul class="social-links" aria-label="Social profiles">
-            <li><a href="#" class="social-link" role="img" aria-label="Facebook profile not linked"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-            <li><a href="#" class="social-link" role="img" aria-label="Twitter profile not linked"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-            <li><span class="social-link" role="img" aria-label="LinkedIn profile not linked"><i class="fa fa-linkedin" aria-hidden="true"></i></span></li>
-            <li><span class="social-link" role="img" aria-label="RSS feed not linked"><i class="fa fa-rss" aria-hidden="true"></i></span></li>
-            <li><span class="social-link" role="img" aria-label="GitHub profile not linked"><i class="fa fa-github" aria-hidden="true"></i></span></li>
+            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
           </ul>
         </div>
 
-        <picture class="hero__art">
-          <source
-            media="(min-width: 62rem)"
-            srcset="https://raw.githubusercontent.com/seensqima/taseen/main/img/iMac-2.webp"
-          >
+        <!-- Your photo: change "src" to use a different picture -->
+        <div class="hero__art">
           <img
-            src="img/iMac-1.webp"
+            src="img/iMac-2.webp"
             alt="Portrait of Ta-Seen wearing a dark green traditional shirt"
-            width="750"
-            height="1000"
+            width="1086"
+            height="1448"
             fetchpriority="high"
           >
-        </picture>
+        </div>
       </div>
     </section>
 
+    <!-- ===== EXPERTISE: copy one <article> block to add a card ===== -->
     <section class="expertise-section" id="expertise" aria-labelledby="expertise-title">
       <div class="section-container">
         <h2 class="fx-pendulum" id="expertise-title">
@@ -110,7 +109,7 @@
 
         <div class="expertise-grid">
           <article class="expertise-card expertise-card--research">
-            <img src="img/icon/research.png" alt="" loading="lazy" decoding="async">
+            <img src="img/icon/research.png" alt="" width="210" height="70" loading="lazy" decoding="async">
             <div>
               <h3>Independent Research</h3>
               <p>A self-driven researcher who builds deep expertise through sustained, structured study. A successful publisher. Uses comparative analysis and deep research to turn complex ideas into clear words.</p>
@@ -118,7 +117,7 @@
           </article>
 
           <article class="expertise-card expertise-card--leadership">
-            <img src="img/icon/Communication.png" alt="" loading="lazy" decoding="async">
+            <img src="img/icon/Communication.png" alt="" width="210" height="70" loading="lazy" decoding="async">
             <div>
               <h3>Collaborative Leadership</h3>
               <p>Brings a coordination-first approach to teamwork, from facilitating group discussions and liaising between people to presenting ideas clearly. Steadily growing into team coordination and leadership roles.</p>
@@ -126,7 +125,7 @@
           </article>
 
           <article class="expertise-card expertise-card--development">
-            <img src="img/icon/web.png" alt="" loading="lazy" decoding="async">
+            <img src="img/icon/web.png" alt="" width="210" height="70" loading="lazy" decoding="async">
             <div>
               <h3>Website Development</h3>
               <p>Builds clean, responsive websites with HTML, CSS, JavaScript, and SASS, and creates WordPress sites with Elementor Pro. Pairs coding with design, taking a project from concept to a polished, published site.</p>
@@ -134,7 +133,7 @@
           </article>
 
           <article class="expertise-card expertise-card--software">
-            <img src="img/icon/software.png" alt="" loading="lazy" decoding="async">
+            <img src="img/icon/software.png" alt="" width="210" height="70" loading="lazy" decoding="async">
             <div>
               <h3>Rapid Tooling &amp; Software Fluency</h3>
               <p>Picks up new software quickly and works comfortably across Google Workspace, MS Office, Adobe, design and media tools, and AI assistants on Windows, XOS and Linux. Types at 80+ WPM.</p>
@@ -157,6 +156,8 @@
       </div>
     </section>
 
+    <!-- ===== WORK SHOWCASE: copy one <figure> block to add a screenshot,
+         then update the "08 Screens" number ===== -->
     <section class="showcase" id="work" aria-labelledby="showcase-title">
       <div class="showcase__head">
         <div>
@@ -168,32 +169,33 @@
 
       <div class="showcase__grid">
         <figure class="showcase__item">
-          <img src="img/Book-1.webp" alt="Cleaning service website design" loading="lazy" decoding="async">
+          <img src="img/Book-1.webp" alt="Book formatting and layout design" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/eco%202.webp" alt="Winter clothing store website design" loading="lazy" decoding="async">
+          <img src="img/eco%202.webp" alt="Collection of web designs" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/eco%203.webp" alt="Bicycle brand website design" loading="lazy" decoding="async">
+          <img src="img/eco%203.webp" alt="Furniture store website" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/speed%202.webp" alt="Jewellery store website design" loading="lazy" decoding="async">
+          <img src="img/speed%202.webp" alt="Website speed optimization" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/seo%202.webp" alt="Furniture store website design" loading="lazy" decoding="async">
+          <img src="img/seo%202.webp" alt="Search engine optimization report" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/wp%203.webp" alt="Plant shop website design" loading="lazy" decoding="async">
+          <img src="img/wp%203.webp" alt="Clothing and furniture store website pages" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/ppt.webp" alt="Plant shop featured products design" loading="lazy" decoding="async">
+          <img src="img/ppt.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
         </figure>
         <figure class="showcase__item">
-          <img src="img/ppt.webp" alt="Plant shop featured products design" loading="lazy" decoding="async">
+          <img src="img/ppt.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
 
+    <!-- ===== EXPERIENCE CARDS ===== -->
     <section class="experience-section" aria-labelledby="experience-title">
       <div class="experience-wrap">
         <h2 id="experience-title">My <span>Experience</span></h2>
@@ -230,7 +232,7 @@
           </article>
 
           <article class="experience-card">
-            <div class="experience-visual visual-devops" aria-hidden="true">
+            <div class="experience-visual experience-visual--small" aria-hidden="true">
               <img src="img/tools_icon.webp" alt="" width="112" height="112" loading="lazy" decoding="async">
             </div>
             <div class="experience-copy">
@@ -242,6 +244,7 @@
       </div>
     </section>
 
+    <!-- ===== MISSION, VISION, OBJECTIVES, COORDINATION ===== -->
     <section class="info-section" aria-labelledby="info-title">
       <h2 class="info-title" id="info-title">My <span>Experience</span></h2>
       <div class="info-grid">
@@ -280,12 +283,13 @@
     </section>
   </main>
 
+  <!-- ===== FOOTER: about, services, contact ===== -->
   <footer class="site-footer" id="contact">
     <div class="site-footer__main">
       <section class="site-footer__column" aria-labelledby="footer-about-title">
         <h2 id="footer-about-title">About Me</h2>
         <p>I'm a WordPress website developer. For larger projects and other types of work, I collaborate with a team of highly skilled people.</p>
-        <img class="site-footer__signature" src="img/sign.png" alt="" width="160" height="80" loading="lazy" decoding="async">
+        <img class="site-footer__signature" src="img/sign.png" alt="" width="522" height="349" loading="lazy" decoding="async">
       </section>
 
       <section class="site-footer__column" id="services" aria-labelledby="footer-services-title">
@@ -308,13 +312,13 @@
           <a href="mailto:md.taseen.tahmid@gmail.com">md.taseen.tahmid@gmail.com</a>
         </address>
 
-        <!-- Replace the social icon placeholders with anchors when you have the profile URLs. -->
+        <!-- Social links: replace each # with your profile address -->
         <ul class="social-links social-links--footer" aria-label="Social profiles">
-          <li><span class="social-link" role="img" aria-label="Facebook profile not linked"><i class="fa fa-facebook" aria-hidden="true"></i></span></li>
-          <li><span class="social-link" role="img" aria-label="Twitter profile not linked"><i class="fa fa-twitter" aria-hidden="true"></i></span></li>
-          <li><span class="social-link" role="img" aria-label="LinkedIn profile not linked"><i class="fa fa-linkedin" aria-hidden="true"></i></span></li>
-          <li><span class="social-link" role="img" aria-label="RSS feed not linked"><i class="fa fa-rss" aria-hidden="true"></i></span></li>
-          <li><span class="social-link" role="img" aria-label="GitHub profile not linked"><i class="fa fa-github" aria-hidden="true"></i></span></li>
+          <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
         </ul>
       </section>
     </div>
@@ -324,6 +328,7 @@
     </div>
   </footer>
 
+  <!-- Moving background animation -->
   <script src="js/neon-background.js" defer></script>
 </body>
 </html>

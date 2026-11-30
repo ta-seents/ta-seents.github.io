@@ -1,352 +1,169 @@
+/* =============================================================================
+   NEON BACKGROUND
+   Draws glowing dots and turning hexagons on the <canvas id="neon-bg">.
 
+   How it works:
+     1. createShapes()  decides where every dot and hexagon starts
+     2. draw()          paints them
+     3. move()          shifts them a tiny bit
+     4. animate()       repeats steps 2 and 3, about 60 times a second or more
+   ========================================================================== */
+
+// Everything is wrapped in a function so these names don't clash with other scripts.
 (() => {
   "use strict";
 
-  const canvas = document.getElementById("neon-bg");
-  if (!(canvas instanceof HTMLCanvasElement)) return;
-
-  const context = canvas.getContext("2d", { alpha: true });
-  if (!context) return;
-
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  );
-
-  const state = {
-    width: 0,
-    height: 0,
-    pixelRatio: 1,
-    particles: [],
-    hexagons: [],
-    animationFrame: 0,
-    isRunning: false,
+  // ---- SETTINGS: change these to adjust the look -----------------------------
+  const SETTINGS = {
+    areaPerDot: 35000,        // smaller number = more dots
+    areaPerHexagon: 180000,   // smaller number = more hexagons
+    dotColors: [180, 210],    // colour "hue": 0 red, 120 green, 240 blue
+    hexagonColors: [178, 220],
+    speed: 1,                 // 0.5 = half speed, 2 = double speed
   };
+  // ---------------------------------------------------------------------------
 
-  const random = (min, max) =>
-    Math.random() * (max - min) + min;
+  const canvas = document.getElementById("neon-bg");
+  if (!canvas) return;                      // no canvas on this page: stop
 
-  function createScene() {
-    const area = state.width * state.height;
+  const pen = canvas.getContext("2d");      // the tool used for drawing
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const FULL_CIRCLE = Math.PI * 2;
 
-    const particleCount = Math.min(
-      90,
-      Math.max(20, Math.floor(area / 35000))
-    );
+  let width = 0;
+  let height = 0;
+  let dots = [];
+  let hexagons = [];
+  let animationId = 0;
 
-    const hexagonCount = Math.min(
-      24,
-      Math.max(5, Math.floor(area / 180000))
-    );
+  // A random number between min and max
+  const random = (min, max) => min + Math.random() * (max - min);
 
-    state.particles = Array.from(
-      { length: particleCount },
-      () => ({
-        x: random(0, state.width),
-        y: random(0, state.height),
-        radius: random(0.9, 2.2),
-        velocityX: random(-0.18, 0.18),
-        velocityY: random(-0.12, 0.12),
-        blinkSpeed: random(0.012, 0.03),
-        blinkPhase: random(0, Math.PI * 2),
-        hue: Math.random() > 0.5 ? 180 : 210,
-      })
-    );
+  // A random item from a list
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
-    state.hexagons = Array.from(
-      { length: hexagonCount },
-      () => ({
-        x: random(state.width * 0.1, state.width * 0.9),
-        y: random(state.height * 0.1, state.height * 0.9),
-        size: random(26, 64),
-        angle: random(0, Math.PI * 2),
-        rotation: random(-0.002, 0.002),
-        pulse: random(0, Math.PI * 2),
-        pulseSpeed: random(0.0001, 0.0004),
-        alpha: random(0.08, 0.18),
-        hue: Math.random() > 0.5 ? 178 : 220,
-      })
-    );
+  function createShapes() {
+    const area = width * height;
+    const dotCount = Math.min(90, Math.max(20, Math.floor(area / SETTINGS.areaPerDot)));
+    const hexagonCount = Math.min(24, Math.max(5, Math.floor(area / SETTINGS.areaPerHexagon)));
+
+    dots = Array.from({ length: dotCount }, () => ({
+      x: random(0, width),
+      y: random(0, height),
+      radius: random(0.9, 2.2),
+      moveX: random(-0.18, 0.18),
+      moveY: random(-0.12, 0.12),
+      blinkSpeed: random(0.001, 0.003),
+      blinkStart: random(0, FULL_CIRCLE),
+      color: pick(SETTINGS.dotColors),
+    }));
+
+    hexagons = Array.from({ length: hexagonCount }, () => ({
+      x: random(width * 0.1, width * 0.9),
+      y: random(height * 0.1, height * 0.9),
+      size: random(26, 64),
+      angle: random(0, FULL_CIRCLE),
+      turn: random(-0.002, 0.002),
+      pulseStart: random(0, FULL_CIRCLE),
+      opacity: random(0.08, 0.18),
+      color: pick(SETTINGS.hexagonColors),
+    }));
   }
 
-  function resizeCanvas() {
-    state.pixelRatio = Math.min(
-      window.devicePixelRatio || 1,
-      2
-    );
+  function drawDot(dot, time) {
+    // Math.sin goes smoothly up and down, which creates the blinking
+    const blink = Math.abs(Math.sin(time * dot.blinkSpeed + dot.blinkStart));
+    const color = `hsla(${dot.color}, 100%, 72%, ${0.25 + blink * 0.5})`;
 
-    state.width = window.innerWidth;
-    state.height = window.innerHeight;
-
-    canvas.width = Math.round(
-      state.width * state.pixelRatio
-    );
-
-    canvas.height = Math.round(
-      state.height * state.pixelRatio
-    );
-
-    canvas.style.width = `${state.width}px`;
-    canvas.style.height = `${state.height}px`;
-
-    context.setTransform(
-      state.pixelRatio,
-      0,
-      0,
-      state.pixelRatio,
-      0,
-      0
-    );
-
-    createScene();
-    drawBackground();
-  }
-
-  function drawBackground() {
-    context.clearRect(
-      0,
-      0,
-      state.width,
-      state.height
-    );
-
-    const gradient = context.createRadialGradient(
-      state.width * 0.5,
-      state.height * 0.5,
-      0,
-      state.width * 0.5,
-      state.height * 0.5,
-      Math.max(state.width, state.height) * 0.75
-    );
-
-    gradient.addColorStop(
-      0,
-      "rgba(255, 255, 255, 0.015)"
-    );
-
-    gradient.addColorStop(
-      1,
-      "rgba(0, 0, 0, 0)"
-    );
-
-    context.fillStyle = gradient;
-
-    context.fillRect(
-      0,
-      0,
-      state.width,
-      state.height
-    );
-  }
-
-  function drawParticle(particle, time) {
-    const blink =
-      0.25 +
-      0.75 *
-        Math.abs(
-          Math.sin(
-            time * particle.blinkSpeed +
-            particle.blinkPhase
-          )
-        );
-
-    const alpha = 0.1 + blink * 0.65;
-
-    const glow =
-      `hsla(${particle.hue}, 100%, 70%, ${alpha})`;
-
-    context.beginPath();
-
-    context.fillStyle =
-      `hsla(${particle.hue}, 100%, 72%, ${alpha})`;
-
-    context.shadowColor = glow;
-    context.shadowBlur = 10;
-
-    context.arc(
-      particle.x,
-      particle.y,
-      particle.radius,
-      0,
-      Math.PI * 2
-    );
-
-    context.fill();
-    context.shadowBlur = 0;
+    pen.beginPath();
+    pen.arc(dot.x, dot.y, dot.radius, 0, FULL_CIRCLE);
+    pen.fillStyle = color;
+    pen.shadowColor = color;
+    pen.shadowBlur = 10;                    // the glow
+    pen.fill();
   }
 
   function drawHexagon(hexagon, time) {
-    const pulse =
-      0.85 +
-      0.15 *
-        Math.sin(
-          time * hexagon.pulseSpeed +
-          hexagon.pulse
-        );
+    const glow = Math.abs(Math.sin(time * 0.001 + hexagon.pulseStart));
+    const color = `hsla(${hexagon.color}, 100%, 70%, ${hexagon.opacity + glow * 0.08})`;
 
-    const size = hexagon.size * pulse;
-
-    const alpha =
-      hexagon.alpha +
-      0.08 *
-        Math.abs(
-          Math.sin(
-            time * 0.001 +
-            hexagon.pulse
-          )
-        );
-
-    context.save();
-
-    context.translate(hexagon.x, hexagon.y);
-    context.rotate(hexagon.angle);
-    context.beginPath();
-
-    for (let index = 0; index < 6; index += 1) {
-      const angle =
-        (Math.PI / 3) * index - Math.PI / 6;
-
-      const x = Math.cos(angle) * size;
-      const y = Math.sin(angle) * size;
-
-      if (index === 0) {
-        context.moveTo(x, y);
-      } else {
-        context.lineTo(x, y);
-      }
+    pen.beginPath();
+    for (let corner = 0; corner < 6; corner += 1) {
+      const angle = hexagon.angle + (FULL_CIRCLE / 6) * corner;
+      pen.lineTo(
+        hexagon.x + Math.cos(angle) * hexagon.size,
+        hexagon.y + Math.sin(angle) * hexagon.size
+      );
     }
-
-    context.closePath();
-
-    context.strokeStyle =
-      `hsla(${hexagon.hue}, 100%, 70%, ${alpha})`;
-
-    context.lineWidth = 1.2;
-    context.shadowColor = context.strokeStyle;
-    context.shadowBlur = 12;
-
-    context.stroke();
-    context.restore();
+    pen.closePath();
+    pen.strokeStyle = color;
+    pen.lineWidth = 1.2;
+    pen.shadowColor = color;
+    pen.shadowBlur = 12;
+    pen.stroke();
   }
 
-  function updateScene() {
-    for (const particle of state.particles) {
-      particle.x += particle.velocityX;
-      particle.y += particle.velocityY;
+  function draw(time) {
+    pen.clearRect(0, 0, width, height);     // erase the previous picture
+    hexagons.forEach((hexagon) => drawHexagon(hexagon, time));
+    dots.forEach((dot) => drawDot(dot, time));
+  }
 
-      if (particle.x < -10) {
-        particle.x = state.width + 10;
-      }
+  function move() {
+    dots.forEach((dot) => {
+      dot.x += dot.moveX * SETTINGS.speed;
+      dot.y += dot.moveY * SETTINGS.speed;
 
-      if (particle.x > state.width + 10) {
-        particle.x = -10;
-      }
+      // A dot leaving one side comes back on the opposite side
+      if (dot.x < -10) dot.x = width + 10;
+      if (dot.x > width + 10) dot.x = -10;
+      if (dot.y < -10) dot.y = height + 10;
+      if (dot.y > height + 10) dot.y = -10;
+    });
 
-      if (particle.y < -10) {
-        particle.y = state.height + 10;
-      }
-
-      if (particle.y > state.height + 10) {
-        particle.y = -10;
-      }
-    }
-
-    for (const hexagon of state.hexagons) {
-      hexagon.angle += hexagon.rotation;
-
-      hexagon.x +=
-        Math.sin(hexagon.pulse * 0.1) * 0.02;
-
-      hexagon.y +=
-        Math.cos(hexagon.pulse * 0.1) * 0.02;
-
-      hexagon.pulse += 0.01;
-    }
+    hexagons.forEach((hexagon) => {
+      hexagon.angle += hexagon.turn * SETTINGS.speed;
+    });
   }
 
   function animate(time) {
-    if (
-      !state.isRunning ||
-      document.hidden ||
-      reducedMotion.matches
-    ) {
-      state.animationFrame = 0;
-      return;
-    }
-
-    drawBackground();
-    updateScene();
-
-    for (const hexagon of state.hexagons) {
-      drawHexagon(hexagon, time);
-    }
-
-    for (const particle of state.particles) {
-      drawParticle(particle, time);
-    }
-
-    state.animationFrame =
-      window.requestAnimationFrame(animate);
+    move();
+    draw(time);
+    animationId = requestAnimationFrame(animate);   // ask for the next frame
   }
 
-  function startAnimation() {
-    if (
-      reducedMotion.matches ||
-      document.hidden ||
-      state.animationFrame
-    ) {
-      return;
-    }
-
-    state.isRunning = true;
-
-    state.animationFrame =
-      window.requestAnimationFrame(animate);
-  }
-
-  function stopAnimation() {
-    state.isRunning = false;
-
-    if (state.animationFrame) {
-      window.cancelAnimationFrame(
-        state.animationFrame
-      );
-
-      state.animationFrame = 0;
+  // Start moving, or show one still picture if the visitor prefers no motion
+  function start() {
+    cancelAnimationFrame(animationId);
+    if (reduceMotion.matches) {
+      draw(0);
+    } else {
+      animationId = requestAnimationFrame(animate);
     }
   }
 
-  resizeCanvas();
+  // Make the canvas match the screen size
+  function resize() {
+    const sharpness = Math.min(window.devicePixelRatio || 1, 2);
+    const oldWidth = width;
 
-  if (!reducedMotion.matches) {
-    startAnimation();
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * sharpness;
+    canvas.height = height * sharpness;
+    pen.setTransform(sharpness, 0, 0, sharpness, 0, 0);
+
+    // Phones change the height while scrolling, so only make new shapes
+    // when the width changes (for example when the phone is rotated).
+    if (width !== oldWidth) createShapes();
+
+    // Resizing erases the canvas, so redraw the still picture if needed
+    if (reduceMotion.matches) draw(0);
   }
 
-  window.addEventListener(
-    "resize",
-    resizeCanvas,
-    { passive: true }
-  );
+  window.addEventListener("resize", resize);
+  reduceMotion.addEventListener("change", start);
 
-  document.addEventListener(
-    "visibilitychange",
-    () => {
-      if (document.hidden) {
-        stopAnimation();
-      } else {
-        startAnimation();
-      }
-    }
-  );
-
-  reducedMotion.addEventListener?.(
-    "change",
-    () => {
-      if (reducedMotion.matches) {
-        stopAnimation();
-        drawBackground();
-      } else {
-        startAnimation();
-      }
-    }
-  );
+  resize();
+  start();
 })();
