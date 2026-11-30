@@ -517,8 +517,8 @@ address {
 }
 
 .social-link:hover {
-  border-color: var(--color-white);
-  background: var(--color-accent);
+  border-color: var(--color-green);
+  background: var(--color-page);
 }
 
 @media (min-width: 62rem) {
@@ -543,7 +543,7 @@ address {
   height: 3rem;
   border: 3px solid var(--color-white);
   border-radius: 50%;
-  background: var(--color-main);
+  background: var(--color-teal);
   box-shadow: 0 0.6rem 1.25rem rgb(0 0 0 / 55%);
   font-size: 1.5rem;
   transition: background-color var(--speed), transform var(--speed);
@@ -568,7 +568,7 @@ address {
    ========================================================================== */
 .expertise-section {
   padding: 3rem var(--side-space);
-  background: rgb(3 45 47 / 32%);
+  background: #003d3986;
 }
 
 .section-container {
@@ -577,38 +577,17 @@ address {
 }
 
 /* Swinging letters in the word EXPERTISE */
-.fx-pendulum {
-  color: #00ff9d;
-  font-family: var(--font-code);
-  font-size: clamp(1.25rem, 6vw, 1.5rem);
-  letter-spacing: 0.12em;
+h2{
+  color: var(--color-mint);
+  font-size: clamp(1.5rem, 4vw, 1.8rem);
+  font-weight: 700;
   text-align: center;
+  padding: 10px 0 20px 0;
+  text-transform: uppercase;
+
 }
 
-.fx-pendulum b {
-  display: inline-block;       /* needed so a single letter can rotate */
-  transform-origin: 50% -80%;  /* swing from a point above the letter */
-  animation: swing 1.8s ease-in-out infinite;
-}
 
-.fx-pendulum b:nth-child(even) {
-  color: #bdfdff;
-}
-
-/* Each letter starts a little later than the one before = wave effect */
-.fx-pendulum b:nth-child(2) { animation-delay: -0.12s; }
-.fx-pendulum b:nth-child(3) { animation-delay: -0.24s; }
-.fx-pendulum b:nth-child(4) { animation-delay: -0.36s; }
-.fx-pendulum b:nth-child(5) { animation-delay: -0.48s; }
-.fx-pendulum b:nth-child(6) { animation-delay: -0.60s; }
-.fx-pendulum b:nth-child(7) { animation-delay: -0.72s; }
-.fx-pendulum b:nth-child(8) { animation-delay: -0.84s; }
-.fx-pendulum b:nth-child(9) { animation-delay: -0.96s; }
-
-@keyframes swing {
-  0%, 100% { transform: rotate(10deg); }
-  50%      { transform: rotate(-10deg); }
-}
 
 /* "grid" arranges cards in columns. Phone: 1 column. */
 .expertise-grid {
@@ -623,7 +602,7 @@ address {
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: 1.5rem 1.25rem;
+  padding: 2.5rem 1.25rem;
   border: 2px solid var(--color-white);
   border-radius: 1.125rem;
   font-size: 0.95rem;
@@ -632,7 +611,7 @@ address {
 }
 
 .expertise-card:hover {
-  filter: brightness(0.8);     /* slightly darker */
+  filter: brightness(1.3);     /* slightly saturated */
   transform: translateY(-3px);
 }
 
@@ -644,16 +623,16 @@ address {
 
 .expertise-card h3 {
   margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+  font-size: 1.35rem;
   line-height: 1.35;
   text-transform: uppercase;
 }
 
 /* Card colours */
-.expertise-card--research    { background: #901d1d; }
-.expertise-card--leadership  { background: #0b5a49; }
-.expertise-card--development { background: #14476e; }
-.expertise-card--software    { background: #806011; }
+.expertise-card--research    { background: #01744e; }
+.expertise-card--leadership  { background: #93011e; }
+.expertise-card--development { background: #00556f; }
+.expertise-card--software    { background: #481866; }
 
 /* Small white labels: HTML, CSS, ... */
 .skill-list {
@@ -712,10 +691,10 @@ address {
   margin-bottom: 2rem;
 }
 
-.showcase__head h2 {
+/* .showcase__head hh {
   font-size: clamp(1.8rem, 5vw, 3.4rem);
   line-height: 1.2;
-}
+} */
 
 .showcase__head p {
   color: #4d5871;
@@ -782,24 +761,6 @@ address {
 .experience-wrap {
   max-width: var(--content-width);
   margin-inline: auto;
-}
-
-/* Titles of both "My Experience" sections */
-.experience-wrap > h2,
-.info-title {
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: 1.2;
-  text-align: center;
-}
-
-.experience-wrap > h2 {
-  margin-bottom: 2rem;
-}
-
-.experience-wrap > h2 span,
-.info-title span {
-  color: var(--color-green);
-  text-shadow: 0 0 18px rgb(0 245 139 / 35%);
 }
 
 .experience-grid {
@@ -948,7 +909,7 @@ address {
   align-items: center;
   gap: 2rem;
   padding: 4rem var(--side-space);
-  font-family: var(--font-code);
+  /* font-family: var(--font-code); */
   background:
     radial-gradient(circle at 10% 15%, rgb(25 245 143 / 10%), transparent 40%),
     radial-gradient(circle at 90% 85%, rgb(124 77 255 / 14%), transparent 45%),
@@ -1089,11 +1050,9 @@ address {
   min-width: 0;
 }
 
-.site-footer__column h2 {
-  margin-bottom: 0.75rem;
+.site-footer__column h1 {
   font-size: 1.35rem;
 }
-
 .site-footer__column p {
   max-width: 20rem;
 }
@@ -1161,3 +1120,273 @@ address {
     transition: none !important;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================================================================
+   CONTACT SECTION: form card, compact, mobile-first
+   Replace your old contact CSS with this whole file.
+
+   1. THEME    <- edit this block to match your hero section
+   2. Layout
+   3. Fields
+   4. Button + messages
+   5. Animations
+   ================================================================ */
+
+
+/* ----------------------------------------------------------------
+   1. THEME
+   To match your hero section: Inspect the hero (right-click >
+   Inspect) and copy its font colour, button colour, border and
+   transition into the values below.
+   ---------------------------------------------------------------- */
+.ts-contact {
+  /* Colours */
+  --ts-accent:       var(--color-teal);   /* button, focus ring */
+  --ts-accent-text:  #ffffff;   /* text on the button */
+  --ts-text:         inherit;   /* "inherit" = your site's text colour */
+  --ts-error:        #d93a3a;
+  --ts-success:      #1f9d55;
+
+  /* Card: translucent background (last number = 0 to 1 transparency).
+     Grey at low opacity looks right on light and dark backgrounds.
+     Lower the number for more transparent, raise it for more solid. */
+  --ts-card-bg:      rgba(128, 128, 128, 0.12);
+  --ts-blur:         8px;       /* frosted-glass blur behind the card; 0 = off */
+  --ts-field-bg:     rgba(128, 128, 128, 0.10);
+
+  /* Borders */
+  --ts-card-border:  2px solid rgba(128, 128, 128, 0.45);  /* outer card border */
+  --ts-border:       1px solid rgba(128, 128, 128, 0.50);  /* input borders */
+  --ts-border-hover: 1px solid var(--ts-accent);
+
+  /* Shape and depth */
+  --ts-radius:       10px;      /* inputs and button; 0 = square, 999px = pill */
+  --ts-card-radius:  16px;      /* the card itself */
+  --ts-shadow:       0 8px 24px rgba(0, 0, 0, 0.12);
+  --ts-shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.18);
+
+  /* Size: smaller numbers = more compact */
+  --ts-pad:          1.25rem;   /* space inside the card */
+  --ts-gap:          0.7rem;    /* space between fields */
+  --ts-field-pad:    0.6rem 0.8rem;
+  --ts-width:        620px;     /* max width of the card */
+
+  /* Motion */
+  --ts-speed:        0.25s;
+  --ts-ease:         ease;
+}
+
+
+/* ----------------------------------------------------------------
+   2. LAYOUT
+   ---------------------------------------------------------------- */
+.ts-contact {
+  padding: 2.5rem 1rem;
+  font-family: inherit;
+  color: var(--ts-text);
+  box-sizing: border-box;
+}
+
+.ts-contact *,
+.ts-contact *::before,
+.ts-contact *::after {
+  box-sizing: inherit;
+}
+
+/* The card */
+.ts-contact__inner {
+  display: grid;
+  gap: 1rem;
+  max-width: var(--ts-width);
+  margin: 0 auto;
+  padding: var(--ts-pad);
+  background: var(--ts-card-bg);
+  -webkit-backdrop-filter: blur(var(--ts-blur));
+  backdrop-filter: blur(var(--ts-blur));
+  border: var(--ts-card-border);
+  border-radius: var(--ts-card-radius);
+  box-shadow: var(--ts-shadow);
+}
+
+/* Heading + one line at the top */
+.ts-contact__head {
+  text-align: center;            /* change to left if your hero is left-aligned */
+}
+
+.ts-contact__title {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.3rem, 4vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.ts-contact__lead {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+/* Form grid: 1 column on phones, name + email side by side from 520px */
+.ts-contact__form {
+  display: grid;
+  gap: var(--ts-gap);
+}
+
+@media (min-width: 520px) {
+  .ts-contact__form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ts-contact__form > :not(.ts-field:nth-child(1)):not(.ts-field:nth-child(2)) {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ----------------------------------------------------------------
+   3. FIELDS
+   ---------------------------------------------------------------- */
+.ts-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ts-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ts-field__optional {
+  font-weight: 400;
+  opacity: 0.6;
+}
+
+.ts-field input,
+.ts-field textarea {
+  width: 100%;
+  padding: var(--ts-field-pad);
+  font: inherit;
+  font-size: 1rem;              /* 16px stops iPhone zoom on focus */
+  color: inherit;
+  background: var(--ts-field-bg);
+  border: var(--ts-border);
+  border-radius: var(--ts-radius);
+  transition: border-color var(--ts-speed) var(--ts-ease),
+              box-shadow var(--ts-speed) var(--ts-ease),
+              background-color var(--ts-speed) var(--ts-ease);
+}
+
+.ts-field textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.ts-field input:hover,
+.ts-field textarea:hover {
+  border: var(--ts-border-hover);
+}
+
+.ts-field input:focus-visible,
+.ts-field textarea:focus-visible {
+  outline: none;
+  border: var(--ts-border-hover);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ts-accent) 30%, transparent);
+}
+
+.ts-field.has-error input,
+.ts-field.has-error textarea {
+  border-color: var(--ts-error);
+}
+
+.ts-field__error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ts-error);
+}
+
+/* Spam trap: keep hidden */
+.ts-contact__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+/* ----------------------------------------------------------------
+   4. BUTTON + MESSAGES
+   ---------------------------------------------------------------- */
+.ts-contact__button {
+  justify-self: start;
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ts-accent-text);
+  background: var(--color-main);
+  border: 2px solid var(--color-teal);
+  border-radius: var(--ts-radius);
+  cursor: pointer;
+  transition: transform var(--ts-speed) var(--ts-ease),
+              box-shadow var(--ts-speed) var(--ts-ease),
+              filter var(--ts-speed) var(--ts-ease);
+}
+
+.ts-contact__button:hover {
+  box-shadow: var(--ts-shadow-hover);
+  filter: brightness(1.08);
+}
+
+.ts-contact__button:active {
+  transform: translateY(0);
+}
+
+.ts-contact__button:focus-visible {
+  outline: 2px solid var(--ts-accent);
+  outline-offset: 3px;
+}
+
+.ts-contact__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+
+.ts-contact__status {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  border-radius: var(--ts-radius);
+}
+
+.ts-contact__status.is-success {
+  background: color-mix(in srgb, var(--ts-success) 15%, transparent);
+  border: 1px solid var(--ts-success);
+}
+
+.ts-contact__status.is-error {
+  background: color-mix(in srgb, var(--ts-error) 12%, transparent);
+  border: 1px solid var(--ts-error);
+}
+
+
+/* ----------------------------------------------------------------
+   5. ANIMATIONS
+   The card scales and fades in on load. To copy your hero's
+   animation, paste its @keyframes here and use its name below.
+   Delete the "animation:" line in .ts-contact__inner to turn it off.
+   ---------------------------------------------------------------- */

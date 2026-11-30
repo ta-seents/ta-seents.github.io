@@ -98,7 +98,7 @@
     <!-- ===== EXPERTISE: copy one <article> block to add a card ===== -->
     <section class="expertise-section" id="expertise" aria-labelledby="expertise-title">
       <div class="section-container">
-        <h2 class="fx-pendulum" id="expertise-title">
+        <h2 class="Section-heaings">
           <span class="visually-hidden">Expertise</span>
           <span aria-hidden="true">
             <b>E</b> <b>X</b> <b>P</b> <b>E</b> <b>R</b> <b>T</b> <b>I</b> <b>S</b> <b>E</b>
@@ -159,7 +159,7 @@
     <section class="showcase" id="work" aria-labelledby="showcase-title">
       <div class="showcase__head">
         <div>
-          <h2 id="showcase-title">WORK SHOWCASE</h2>
+          <h1 id="Section-heaings">WORK SHOWCASE</h1>
           <p>A selection of website and design projects</p>
         </div>
         <span class="showcase__pill">08 Screens</span>
@@ -196,7 +196,7 @@
     <!-- ===== EXPERIENCE CARDS ===== -->
     <section class="experience-section" aria-labelledby="experience-title">
       <div class="experience-wrap">
-        <h2 id="experience-title">My <span>Experience</span></h2>
+        <h2>MY SKILLS</h2>
 
         <div class="experience-grid">
           <article class="experience-card">
@@ -243,8 +243,8 @@
     </section>
 
     <!-- ===== MISSION, VISION, OBJECTIVES, COORDINATION ===== -->
-    <section class="info-section" aria-labelledby="info-title">
-      <h2 class="info-title" id="info-title">My <span>Experience</span></h2>
+    <section class="info-section" >
+      <h2>MY EXPERIENCES</h2>
       <div class="info-grid">
         <article class="info-card">
           <div class="info-icon" aria-hidden="true">🚀</div>
@@ -281,17 +281,69 @@
     </section>
   </main>
 
+<!-- ===== CONTACT SECTION: paste where you want it (e.g. just above the footer) ===== -->
+<section class="ts-contact" id="contact" aria-labelledby="ts-contact-title">
+  <div class="ts-contact__inner">
+
+    <header class="ts-contact__head">
+      <h2 class="ts-contact__title" id="ts-contact-title">Send me a message</h2>
+      <p class="ts-contact__lead">Tell me about your project or question. I’ll reply by email.</p>
+    </header>
+
+    <form class="ts-contact__form"
+          id="ts-contact-form"
+          action="https://formspree.io/f/xppdgreg"
+          method="POST"
+          novalidate>
+
+      <div class="ts-field">
+        <label for="ts-name">Your name</label>
+        <input type="text" id="ts-name" name="name" autocomplete="name" required>
+        <p class="ts-field__error" id="ts-name-error" hidden>Please enter your name.</p>
+      </div>
+
+      <div class="ts-field">
+        <label for="ts-email">Your email</label>
+        <input type="email" id="ts-email" name="email" autocomplete="email" inputmode="email" required>
+        <p class="ts-field__error" id="ts-email-error" hidden>Please enter a valid email address so I can reply.</p>
+      </div>
+
+      <div class="ts-field">
+        <label for="ts-subject">Subject <span class="ts-field__optional">(optional)</span></label>
+        <input type="text" id="ts-subject" name="subject">
+      </div>
+
+      <div class="ts-field">
+        <label for="ts-message">Message</label>
+        <textarea id="ts-message" name="message" rows="6" required></textarea>
+        <p class="ts-field__error" id="ts-message-error" hidden>Please write a message.</p>
+      </div>
+
+      <!-- Spam trap: real visitors never see or fill this -->
+      <div class="ts-contact__trap" aria-hidden="true">
+        <label for="ts-website">Leave this field empty</label>
+        <input type="text" id="ts-website" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- Email subject line you will see in your inbox -->
+      <input type="hidden" name="_subject" value="New message from ta-seents.github.io">
+
+      <button class="ts-contact__button" type="submit">Send message</button>
+
+      <p class="ts-contact__status" id="ts-contact-status" role="status" aria-live="polite" hidden></p>
+    </form>
+
+  </div>
+</section>
+<!-- ===== END CONTACT SECTION ===== -->
+
   <!-- ===== FOOTER: about, services, contact ===== -->
   <footer class="site-footer" id="contact">
     <div class="site-footer__main">
-      <section class="site-footer__column" aria-labelledby="footer-about-title">
-        <h2 id="footer-about-title">About Me</h2>
-        <p>I'm a WordPress website developer. For larger projects and other types of work, I collaborate with a team of highly skilled people.</p>
-        <img class="site-footer__signature" src="img/sign.png" alt="" width="522" height="349" loading="lazy" decoding="async">
-      </section>
+   
 
       <section class="site-footer__column" id="services" aria-labelledby="footer-services-title">
-        <h2 id="footer-services-title">Services</h2>
+        <h1 id="footer-services-title">Services</h1>
         <ul class="site-footer__list">
           <li>WordPress Website</li>
           <li>Custom WP Website</li>
@@ -303,9 +355,10 @@
       </section>
 
       <section class="site-footer__column" aria-labelledby="footer-contact-title">
-        <h2 id="footer-contact-title">Contact Me</h2>
+        <h1 id="footer-contact-title">Contact Me</h1>
         <address class="site-footer__contact">
           <a href="tel:+8801540355527">+880 1540-355527</a>
+          <a href="tel:+8801540355527">+880 1756-662747</a>
           <a href="mailto:ta-seen@gmx.com">ta-seen@gmx.com</a>
           <a href="mailto:md.taseen.tahmid@gmail.com">md.taseen.tahmid@gmail.com</a>
         </address>
@@ -318,6 +371,12 @@
           <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
           <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
         </ul>
+      </section>
+
+         <section class="site-footer__column" aria-labelledby="footer-about-title">
+        <h1 id="footer-about-title">About Me</h1>
+        <p>I'm a WordPress website developer. For larger projects and other types of work, I collaborate with a team of highly skilled people.</p>
+        <img class="site-footer__signature" src="img/sign.png" alt="" width="522" height="349" loading="lazy" decoding="async">
       </section>
     </div>
 

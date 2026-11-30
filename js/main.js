@@ -163,3 +163,85 @@
   resize();
   start();
 })();
+
+
+
+
+
+
+
+
+
+
+
+
+/* Contact form: validation + send without leaving the page.
+   Paste into your main JS file, or save as contact-section.js
+   and load it with <script src="contact-section.js" defer></script> */
+
+(function () {
+  const form = document.getElementById('ts-contact-form');
+  if (!form) return;
+
+  const status = document.getElementById('ts-contact-status');
+  const button = form.querySelector('.ts-contact__button');
+  const buttonText = button.textContent;
+
+  const checks = [
+    { id: 'ts-name',    test: (v) => v.trim().length > 0 },
+    { id: 'ts-email',   test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { id: 'ts-message', test: (v) => v.trim().length > 0 },
+  ];
+
+  function showStatus(type, text) {
+    status.textContent = text;
+    status.className = 'ts-contact__status is-' + type;
+    status.hidden = false;
+  }
+
+  function validate() {
+    let firstBad = null;
+    checks.forEach(({ id, test }) => {
+      const input = document.getElementById(id);
+      const error = document.getElementById(id + '-error');
+      const ok = test(input.value);
+      input.closest('.ts-field').classList.toggle('has-error', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      if (!ok) input.setAttribute('aria-describedby', error.id);
+      else input.removeAttribute('aria-describedby');
+      error.hidden = ok;
+      if (!ok && !firstBad) firstBad = input;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.hidden = true;
+    if (!validate()) return;
+
+    button.disabled = true;
+    button.textContent = 'Sending…';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        form.reset();
+        showStatus('success', 'Message sent. Thank you! I’ll reply to your email soon.');
+      } else {
+        throw new Error('Request failed');
+      }
+    } catch (err) {
+      showStatus('error', 'The message could not be sent. Please try again, or email me directly at ta-seen@gmx.com.');
+    } finally {
+      button.disabled = false;
+      button.textContent = buttonText;
+    }
+  });
+})();
