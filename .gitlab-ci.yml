@@ -1,0 +1,14 @@
+pages:
+  stage: deploy
+  tags:
+    - windows
+  script:
+    - If (Test-Path public) { Remove-Item -Recurse -Force public }
+    - New-Item -ItemType Directory -Force -Path .public
+    - Copy-Item -Path * -Destination .public -Recurse -Exclude .public,.git
+    - Move-Item -Path .public -Destination public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
