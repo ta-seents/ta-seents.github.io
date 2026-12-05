@@ -511,14 +511,14 @@ address {
   height: 2.75rem;
   border: 2px solid var(--color-accent);
   border-radius: 50%;
-  background: var(--color-main);
+  background: var(--color-page);
   font-size: 1.05rem;
   transition: border-color var(--speed), background-color var(--speed);
 }
 
 .social-link:hover {
   border-color: var(--color-green);
-  background: var(--color-page);
+  background: var(--color-main);
 }
 
 @media (min-width: 62rem) {
@@ -569,6 +569,8 @@ address {
 .expertise-section {
   padding: 3rem var(--side-space);
   background: #003d3986;
+      box-shadow: inset 0 5px 10px -5px #017b50fd;
+
 }
 
 .section-container {
@@ -669,22 +671,10 @@ h2{
    ========================================================================== */
 .showcase {
   padding: 3rem var(--side-space);
-  color: var(--color-mint);              /* dark text on this light section */
+  color: var(--color-mint);
 background:
-  radial-gradient(
-    ellipse 55% 75% at 100% 50%,
-    rgb(56 172 255 / 38%) 0%,
-    rgb(56 172 255 / 22%) 25%,
-    rgb(56 172 255 / 8%) 50%,
-    transparent 100%
-  ),
-  radial-gradient(
-    ellipse 55% 75% at 0% 50%,
-    rgb(67 255 227 / 34%) 0%,
-    rgb(67 255 227 / 19%) 25%,
-    rgb(67 255 227 / 7%) 50%,
-    transparent 100%
-  ),
+  radial-gradient(ellipse 55% 75% at 100% 50%, rgb(56 172 255 / 38%) 0%, rgb(56 172 255 / 22%) 25%, rgb(56 172 255 / 8%) 50%, transparent 100%),
+  radial-gradient(ellipse 55% 75% at 0% 50%, rgb(67 255 227 / 34%) 0%, rgb(67 255 227 / 19%) 25%, rgb(67 255 227 / 7%) 50%, transparent 100%),
   #0f011758;
 }
 
@@ -703,8 +693,6 @@ background:
   margin-bottom: 2rem;
 }
 
-
-
 .showcase__head p {
   color: var(--color-mint);
 }
@@ -712,9 +700,9 @@ background:
 .showcase__pill {
   padding: 0.6rem 1.4rem;
   border-radius: 2rem;
-  color: #17636e;
+  color: var(--color-teal);
   background: var(--color-white);
-  box-shadow: 0 8px 24px -10px rgb(31 127 140 / 35%);
+  box-shadow: 0 8px 24px -10px #1f7f8c59;
   font-weight: 700;
 }
 
@@ -725,10 +713,10 @@ background:
 
 /* White frame around each screenshot */
 .showcase__item {
-  padding: 0.55rem;
+  padding: 0.25rem;
   border-radius: 1.4rem;
-  background: var(--color-white);
-  box-shadow: 0 14px 34px -14px rgb(28 39 64 / 25%);
+  background: var(--color-mint);
+  box-shadow: 0 14px 34px -14px #09122440;
   transition: transform var(--speed), box-shadow var(--speed);
 }
 
@@ -765,6 +753,8 @@ background:
 .experience-section {
   padding: 4rem var(--side-space);
   background: rgb(13 11 23 / 48%);
+      box-shadow: inset 0 5px 10px -5px #017b50fd;
+
 }
 
 .experience-wrap {
@@ -924,6 +914,8 @@ background:
     radial-gradient(circle at 10% 15%, #000000a2, transparent 40%),
     radial-gradient(circle at 90% 85%, #210a6024, transparent 45%),
     rgb(14 13 27 / 22%);
+      box-shadow: inset 0 -10px 10px -5px #01527baa;
+
 }
 
 .info-grid {
@@ -1044,6 +1036,8 @@ background:
 .site-footer {
   background: #01110fd8;
   font-size: 0.95rem;
+        box-shadow: inset 0 10px 10px -5px #017b67aa;
+
 }
 
 .site-footer__main {
