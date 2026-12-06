@@ -245,3 +245,47 @@
     }
   });
 })();
+
+
+/* Highlights tabs: paste at the end of js/main.js.
+   One click listener on the menu. CSS does all the animation. */
+(() => {
+  const menu = document.querySelector(".sc-nav");
+  if (!menu) return;
+
+  const tabs = [...menu.querySelectorAll(".sc-tab")];
+
+  function select(tab) {
+    tabs.forEach((t) => {
+      const isOn = t === tab;
+      t.setAttribute("aria-selected", isOn);
+      t.tabIndex = isOn ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !isOn;
+    });
+    // Keep the chosen tab visible when the menu scrolls sideways on phones
+    tab.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }
+
+  menu.addEventListener("click", (event) => {
+    const tab = event.target.closest(".sc-tab");
+    if (tab) select(tab);
+  });
+
+  // Keyboard: arrow keys, Home and End move between tabs
+  menu.addEventListener("keydown", (event) => {
+    const now = tabs.indexOf(document.activeElement);
+    if (now < 0) return;
+
+    const next = {
+      ArrowRight: (now + 1) % tabs.length,
+      ArrowLeft: (now - 1 + tabs.length) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+    }[event.key];
+
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].focus();
+    select(tabs[next]);
+  });
+})();

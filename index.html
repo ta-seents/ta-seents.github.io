@@ -12,7 +12,7 @@
   <title>Ta-Seen Tahmid | Researcher &amp; Web Developer</title>
 
 
-<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
    -->
   <link rel="icon" type="image/gif" href="/img/fav.gif">
 
@@ -76,11 +76,16 @@
 
           <!-- Social links: replace each # with your profile address -->
           <ul class="social-links" aria-label="Social profiles">
-            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook"
+                  aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter"
+                  aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"
+                  aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a>
+            </li>
+            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+            </li>
             <i class="fa-vellum fa-solid fa-house"></i>
             <i class="fa-vellum fa-solid fa-circle-user"></i>
           </ul>
@@ -263,7 +268,6 @@
     </section>
   </main>
 
-
   <!-- ===== WORK SHOWCASE: copy one <figure> block to add a screenshot,
          then update the "08 Screens" number ===== -->
   <section class="showcase" id="work" aria-labelledby="showcase-title">
@@ -302,6 +306,288 @@
       </figure>
     </div>
   </section>
+
+  <!-- Work Showcase -->
+  <!-- ===== HIGHLIGHTS: tabs for jobs, research, books, websites, events, education =====
+     Paste this right after the "WORK SHOWCASE" section and before the contact section.
+     Styles: highlights.css (added to css/main.css). Script: highlights.js (added to js/main.js).
+
+     TO ADD AN ITEM: copy one <article class="sc-card"> and paste it under the
+     "PASTE NEW ... HERE" comment of the same tab.
+     TO CHANGE A COLOUR: swap the sc-xxx class (violet, orange, green, blue, pink, gold)
+     on the tab button AND its panel, or on a single card. -->
+  <section class="sc-section" id="highlights" aria-label="Jobs, research, books, websites, events and education">
+    <div class="sc-wrap">
+
+      <!-- Menu: aria-controls must match the panel id -->
+      <div class="sc-nav" role="tablist" aria-label="Highlights">
+        <button class="sc-tab sc-orange" role="tab" id="tab-research" aria-controls="panel-research"
+          aria-selected="true">Research</button>
+        <button class="sc-tab sc-violet" role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="false"
+          tabindex="-1">Jobs</button>
+        <button class="sc-tab sc-gold" role="tab" id="tab-qualifications" aria-controls="panel-qualifications"
+          aria-selected="false" tabindex="-1">Qualifications</button>
+        <button class="sc-tab sc-green" role="tab" id="tab-books" aria-controls="panel-books" aria-selected="false"
+          tabindex="-1">Books</button>
+        <button class="sc-tab sc-blue" role="tab" id="tab-websites" aria-controls="panel-websites" aria-selected="false"
+          tabindex="-1">Websites</button>
+        <button class="sc-tab sc-pink" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false"
+          tabindex="-1">Workshops</button>
+        <button class="sc-tab sc-gold" role="tab" id="tab-education" aria-controls="panel-education"
+          aria-selected="false" tabindex="-1">Education</button>
+
+
+      </div>
+
+
+
+      <div class="sc-panel sc-violet" id="panel-qualifications" role="tabpanel" aria-labelledby="tab-qualifications"
+        tabindex="0" hidden>
+        <article class="sc-card sc-pink">
+          <div class="sc-head">
+            <span class="sc-date">Course</span>
+            <h3 class="sc-name">Quranic Arabic</h3>
+            <p class="sc-sub">Online Platforms</p>
+          </div>
+          <div class="sc-body">
+            <p> Quranic Arabic An Easy Way (English) - Udemy</p>
+            <p> Quran Bujhar Hatekhori (Understanding the Qur'an) - 10minuteschool</p>
+            <p> Easy Spoken Arabic - muktopaath.gov.bd</p>
+          </div>
+        </article>
+
+        <article class="sc-card sc-blue">
+          <div class="sc-head">
+            <span class="sc-date">Course</span>
+            <h3 class="sc-name">Advanced English Language</h3>
+            <p class="sc-sub">Dhaka International University</p>
+          </div>
+          <div class="sc-body">
+            <p>Advanced study of English grammar, vocabulary, academic writing, reading comprehension and spoken
+              communication, building fluency and accuracy at an advanced level.</p>
+            <p><strong>CGPA: 4.00 / 4.00</strong></p>
+          </div>
+        </article>
+
+        <article class="sc-card sc-green">
+          <div class="sc-head">
+            <span class="sc-date">Course</span>
+            <h3 class="sc-name">Formal English Writing</h3>
+            <p class="sc-sub">Online Platforms</p>
+          </div>
+          <div class="sc-body">
+            <p>Formal English Writing Go to the Next Level! - Udemy</p>
+            <p>Advanced English Grammar For C1/C2 Level Learners - Udemy</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- ===== RESEARCH ===== -->
+      <div class="sc-panel sc-orange" id="panel-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
+        <article class="sc-card">
+          <div class="sc-head">
+            <span class="sc-date">Qualitative Paper</span>
+            <h3 class="sc-name">Speaking Without Speaking</h3>
+            <p class="sc-sub">Allegory in <em>Piers Plowman</em></p>
+          </div>
+          <div class="sc-body">
+            <p>The Safety of Allegory in <em>Piers Plowman</em> and the Consequences of Wycliffe’s Writings.</p>
+            <a class="sc-link" target="_blank" href="https://doi.org/10.54536/ajlp.v1i1.8919">Read paper</a>
+          </div>
+        </article>
+
+        <article class="sc-card sc-blue">
+          <div class="sc-head">
+            <span class="sc-date">Survey Research</span>
+            <h3 class="sc-name">Acceptance or Rejection</h3>
+            <p class="sc-sub">Teachers' attitudes</p>
+          </div>
+          <div class="sc-body">
+            <p>A survey of how teachers in Bangladeshi institutions view homosexuality.</p>
+            <a class="sc-link" href="#">In Progress</a>
+          </div>
+        </article>
+
+        <article class="sc-card sc-green">
+          <div class="sc-head">
+            <span class="sc-date">Paper</span>
+            <h3 class="sc-name">Feminism on a scale</h3>
+            <p class="sc-sub">Gender dynamics in society</p>
+          </div>
+          <div class="sc-body">
+            <p>From patriarchy to equality to pseudo feminism (in Bangladesh) with religious perspectives</p>
+            <a class="sc-link" href="#">Pending</a>
+          </div>
+        </article>
+
+        <article class="sc-card sc-pink">
+          <div class="sc-head">
+            <span class="sc-date">Paper</span>
+            <h3 class="sc-name">Quran for Workaholics</h3>
+            <p class="sc-sub">Moral Guidance for Busy Lives</p>
+          </div>
+          <div class="sc-body">
+            <p>A Portion of Quran on Moving Time-pressed Towards Faith Installing Morality</p>
+            <a class="sc-link" href="#">Pending</a>
+          </div>
+        </article>
+
+        <!-- ▼ PASTE NEW RESEARCH CARDS HERE ▼ -->
+      </div>
+
+
+      <!-- ===== JOBS ===== -->
+      <div class="sc-panel sc-violet" id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs" tabindex="" hidden>
+        <article class="sc-card">
+          <div class="sc-head">
+            <span class="sc-date">Sep 2024 – Dec 2024</span>
+            <h3 class="sc-name">Customer Service Officer</h3>
+            <p class="sc-sub">Genex Infosys Limited (GP Digital)</p>
+          </div>
+          <div class="sc-body">
+            <p>Answered customers through live chat, resolving queries quickly and keeping every reply clear, accurate
+              and polite.</p>
+          </div>
+        </article>
+
+        <!-- ▼ PASTE NEW JOB CARDS HERE ▼ -->
+      </div>
+
+      <!-- ===== BOOKS ===== -->
+      <div class="sc-panel sc-green" id="panel-books" role="tabpanel" aria-labelledby="tab-books" tabindex="0" hidden>
+        <article class="sc-card sc-violet">
+          <div class="sc-head">
+            <span class="sc-date">Contributor</span>
+            <h3 class="sc-name">IUT &amp; Engineering Admission Mastery: English</h3>
+            <p class="sc-sub">Admission test guide</p>
+          </div>
+          <div class="sc-body">
+            <p>Contributed to the English section, including the chapter on verbal analogies with rules, examples and
+              tips.</p>
+            <a class="sc-link" href="#">View book</a>
+          </div>
+        </article>
+
+        <article class="sc-card">
+          <div class="sc-head">
+            <span class="sc-date">Author</span>
+            <h3 class="sc-name">Quran for Workaholics </h3>
+            <p class="sc-sub">Moral Guidance for Busy Lives</p>
+          </div>
+          <div class="sc-body">
+            <p>Explores the relevance of Quranic principles in the context of modern, fast-paced life.</p>
+            <a class="sc-link" href="#">Under Development</a>
+          </div>
+        </article>
+        <!-- ▼ PASTE NEW BOOK CARDS HERE ▼ -->
+      </div>
+
+      <!-- ===== WEBSITES (3) ===== -->
+      <div class="sc-panel sc-blue" id="panel-websites" role="tabpanel" aria-labelledby="tab-websites" tabindex="0"
+        hidden>
+        <article class="sc-card sc-green">
+          <div class="sc-head">
+            <span class="sc-date">Personal</span>
+            <h3 class="sc-name">Portfolio Website</h3>
+            <p class="sc-sub">ta-seen.gitlab.io</p>
+          </div>
+          <div class="sc-body">
+            <p>My own portfolio, built with HTML, CSS, SASS and JavaScript, mobile-first and responsive.</p>
+            <a class="sc-link" href="https://ta-seen.gitlab.io" target="_blank" rel="noopener">Visit site</a>
+          </div>
+        </article>
+
+        <article class="sc-card sc-violet">
+          <div class="sc-head">
+            <span class="sc-date">Client project</span>
+            <h3 class="sc-name">Furniture Store Website</h3>
+            <p class="sc-sub">Online store</p>
+          </div>
+          <div class="sc-body">
+            <p>A clean, responsive store website for a furniture brand, designed around easy browsing.</p>
+            <a class="sc-link" href="#">View project</a>
+          </div>
+        </article>
+
+        <article class="sc-card sc-orange">
+          <div class="sc-head">
+            <span class="sc-date">Client project</span>
+            <h3 class="sc-name">Clothing &amp; Furniture Store</h3>
+            <p class="sc-sub">Multi-page website</p>
+          </div>
+          <div class="sc-body">
+            <p>A multi-page store website covering clothing and furniture, with a consistent layout across pages.</p>
+            <a class="sc-link" href="#">View project</a>
+          </div>
+        </article>
+
+        <!-- ▼ PASTE NEW WEBSITE CARDS HERE ▼ -->
+      </div>
+
+      <!-- ===== WORKSHOPS & EVENTS ===== -->
+      <div class="sc-panel sc-pink" id="panel-events" role="tabpanel" aria-labelledby="tab-events" tabindex="0" hidden>
+        <article class="sc-card">
+          <div class="sc-head">
+            <span class="sc-date">February 2025</span>
+            <h3 class="sc-name">Smart English for Global Communication</h3>
+            <p class="sc-sub">Dhaka International University (DIU)</p>
+          </div>
+          <div class="sc-body">
+            <p>Completed a workshop that strengthened my formal writing, professional correspondence, pronunciation, and
+              spoken fluency in English.</p>
+              <p><strong>Participant - Prize Winner</strong></p>
+          </div>
+        </article>
+
+        <!-- ▼ PASTE NEW EVENT CARDS HERE ▼ -->
+      </div>
+
+      <!-- ===== EDUCATION (3) ===== -->
+      <div class="sc-panel sc-gold" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0"
+        hidden>
+        <article class="sc-card sc-violet">
+          <div class="sc-head">
+            <span class="sc-date">2026</span>
+            <h3 class="sc-name">Bachelor of Arts (Honours) in English</h3>
+            <p class="sc-sub">Dhaka International University (DIU)</p>
+          </div>
+          <div class="sc-body">
+            <p>Studied English language and literature, and carried out independent research alongside the degree. Participated in over 80 Assignment projects & Presentations.</p>
+            <p><strong>CGPA: 3.58 / 4.00</strong></p>
+          </div>
+        </article>
+
+        <!-- Placeholder: replace the name, years and text -->
+        <article class="sc-card sc-orange">
+          <div class="sc-head">
+            <span class="sc-date">2020</span>
+            <h3 class="sc-name">Higher Secondary Certificate (HSC)</h3>
+            <p class="sc-sub">Habibullah Bahar University College (HBUC)</p>
+          </div>
+          <div class="sc-body">
+            <p>Business Studies - <strong>GPA: 4.08 / 5.00</strong></p>
+          </div>
+        </article>
+
+        <!-- Placeholder: replace the name, years and text -->
+        <article class="sc-card sc-green">
+          <div class="sc-head">
+            <span class="sc-date">2018</span>
+            <h3 class="sc-name">Secondary School Certificate (SSC)</h3>
+            <p class="sc-sub">T&T High School & College</p>
+          </div>
+          <div class="sc-body">
+            <p>Business Studies - <strong>GPA: 3.61 / 5.00</strong></p>
+          </div>
+        </article>
+
+        <!-- ▼ PASTE NEW EDUCATION CARDS HERE ▼ -->
+      </div>
+
+    </div>
+  </section>
+  <!-- ===== END HIGHLIGHTS ===== -->
+  <!-- Work Showcase -->
 
   <!-- ===== CONTACT SECTION: paste where you want it (e.g. just above the footer) ===== -->
   <section class="ts-contact" id="contact" aria-labelledby="ts-contact-title">

@@ -1349,3 +1349,312 @@ background:
     grid-template-columns: 1fr;
   }
 }
+
+/* =============================================================================
+   13. HIGHLIGHTS (tabbed: jobs, research, books, websites, events, education)
+   Paste this at the end of css/main.css.
+
+   - The section is exactly one screen tall (minus the header).
+     If a tab has more cards than fit, that tab scrolls inside itself.
+   - Colours are the variables at the top. Change a number here and the tab,
+     its glow and its cards all change together.
+   - Colour a whole tab:  add 
+      sc-violet / sc-orange / sc-green / sc-blue / sc-pink / sc-gold to the tab button AND its panel.
+   - Colour one card differently: add one of those classes to the card.
+   ========================================================================== */
+.sc-section {
+  /* Colours as "red green blue" so they can be faded: rgb(var(--c) / 30%) */
+  --sc-violet: 149 117 240;
+  --sc-orange: 236 155 120;
+  --sc-green:  98 201 160;
+  --sc-blue:   111 155 242;
+  --sc-pink:   240 121 184;
+  --sc-gold:   236 196 95;
+
+  --sc-pill:   rgb(20 23 42 / 85%);   /* menu bar background */
+  --sc-body:   #d6d9ea;               /* card description text */
+  --sc-radius: 1.75rem;               /* card roundness (phone) */
+  --sc-speed:  0.3s;                  /* hover and tab animation speed */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* One screen minus the header. 34rem is the minimum on very short screens.
+     "svh" ignores the phone's moving address bar; "vh" is the fallback. */
+  height: max(34rem, calc(100vh - var(--header-height)));
+  height: max(34rem, calc(100svh - var(--header-height)));
+  padding: 1.5rem var(--side-space);
+  background: rgb(4 7 19 / 55%);
+  box-shadow: inset 0 5px 10px -5px #017b50fd;
+}
+
+/* Colour helpers: they only set --c, everything else reads it */
+.sc-violet { --c: var(--sc-violet); }
+.sc-orange { --c: var(--sc-orange); }
+.sc-green  { --c: var(--sc-green); }
+.sc-blue   { --c: var(--sc-blue); }
+.sc-pink   { --c: var(--sc-pink); }
+.sc-gold   { --c: var(--sc-gold); }
+
+.sc-wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 80rem;
+  min-height: 0;               /* lets the panel shrink and scroll */
+  margin-inline: auto;
+}
+
+
+/* ---------- Menu ---------- */
+.sc-nav {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+  padding: 0.4rem;
+  border-radius: 2rem;
+  background: var(--sc-pill);
+  overflow-x: auto;            /* scrolls sideways on small phones */
+  scrollbar-width: none;
+}
+
+.sc-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.sc-tab { /* menu */
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 2rem;
+  color: rgb(var(--c));
+  background: transparent;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--sc-speed), background-color var(--sc-speed), box-shadow var(--sc-speed);
+}
+
+.sc-tab:hover {
+  background: rgb(var(--c) / 12%);
+}
+
+.sc-tab[aria-selected="true"] {
+  color: var(--color-white);
+  background: rgb(var(--c) / 22%);
+  box-shadow: inset 0 0 0 1px rgb(var(--c) / 70%), 0 0 1.25rem rgb(var(--c) / 30%);
+}
+
+
+
+/* ---------- Panel (the area under the menu) ---------- */
+.sc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  /* Extra space so hover glow is not cut off, and the last card clears the fade */
+  padding: 0.5rem 0.75rem 1.5rem;
+  margin-inline: -0.75rem;
+  overflow-y: auto;            /* scrolls only when the cards do not fit */
+  justify-content: safe center; /* centred when they fit, top-aligned when they scroll */
+  scrollbar-width: none;       /* no visible scrollbar */
+  /* Soft fade at the bottom edge */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent);
+}
+
+.sc-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.sc-panel[hidden] {
+  display: none;
+}
+
+
+/* ---------- Card ---------- */
+.sc-card {
+  position: relative;
+  display: grid;
+  flex: none;
+  min-height: 8.5rem;
+  border-radius: var(--sc-radius);
+  /* "backwards" = start hidden, then rise in. Replays on every tab change. */
+  animation: sc-rise 0.45s ease backwards;
+}
+
+.sc-card:nth-child(2) { animation-delay: 0.08s; }
+.sc-card:nth-child(3) { animation-delay: 0.16s; }
+.sc-card:nth-child(4) { animation-delay: 0.24s; }
+.sc-card:nth-child(n+5) { animation-delay: 0.3s; }
+
+@keyframes sc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* The outline around the whole card */
+.sc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: rgb(var(--c));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Left block: date, title, subtitle */
+.sc-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--sc-radius);
+  background: linear-gradient(180deg, rgb(var(--c) / 10%), rgb(var(--c) / 85%));
+  box-shadow: inset 0 0 0 1.5px rgb(var(--c) / 90%);
+}
+
+.sc-date {
+  color: rgb(255 255 255 / 60%);
+  font-size: 0.9rem;
+}
+
+.sc-name {
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.sc-sub {
+  font-size: 0.9rem;
+}
+
+.sc-sub a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Right block: description and optional link */
+.sc-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem 1.35rem;
+  color: var(--sc-body);
+font-size: 1rem ;
+  line-height: 1.6;
+}
+
+.sc-link {
+  align-self: flex-start;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgb(var(--c));
+  color: var(--color-white);
+  font-size: 0.875rem;
+  transition: color var(--sc-speed);
+}
+
+.sc-link:hover {
+  color: rgb(var(--c));
+}
+
+
+/* Long descriptions are cut after 2 lines in compact mode */
+.sc-panel:has(> .sc-card:nth-child(4)) .sc-body p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Tablet and wider: head on the left, text on the right */
+@media (min-width: 40rem) {
+  .sc-section {
+    --sc-radius: 3rem;
+  }
+
+  .sc-card {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  /* Outline and head fade in from the left, like the design reference */
+  .sc-card::before {
+    background: linear-gradient(90deg, rgb(var(--c) / 5%) 0%, rgb(var(--c)) 42%);
+  }
+
+  .sc-head {
+    padding: 1.4rem 2.25rem;
+    background: linear-gradient(95deg, rgb(var(--c) / 0%) 0%, rgb(var(--c) / 15%) 35%, rgb(var(--c)) 100%);
+  }
+
+  .sc-body {
+    padding: 1.25rem 2.5rem 1.25rem 2rem;
+  }
+}
+
+/* Laptop and wider: cards on the left, menu stacked on the right.
+   The row height is fixed, so nothing jumps when you change tabs. */
+@media (min-width: 62rem) {
+  .sc-wrap {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) 13.5rem;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .sc-section {
+    padding-block: 2rem;
+  }
+
+  .sc-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .sc-nav {
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;        /* menu stays in the middle, cards are centred too */
+    gap: 0.35rem;
+    width: auto;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 1.75rem;
+    overflow: visible;
+  }
+
+  .sc-tab {
+    width: 100%;
+    padding: 0.8rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-card,
+  .sc-tab {
+    animation: none;
+    transition: none;
+  }
+}
