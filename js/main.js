@@ -8,6 +8,7 @@
    3. Neon background (dots and hexagons)
    4. Contact form
    5. Highlights tabs
+   6. Start everything (put // in front of a line to switch that part off)
    ========================================================================== */
 
 "use strict";
@@ -15,48 +16,34 @@
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 
-/* -----------------------------------------------------------------------------
-   1. FOOTER YEAR
-   Replaces document.write(), which blocks the page while it loads.
-   -------------------------------------------------------------------------- */
+/* ===== 1. FOOTER YEAR ===== */
 function initYear() {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 }
 
 
-/* -----------------------------------------------------------------------------
-   2. PAUSE ANIMATIONS THAT ARE OFF SCREEN
+/* ===== 2. PAUSE ANIMATIONS THAT ARE OFF SCREEN
    The glowing cards animate forever. While their section is not visible we add
-   the class "is-paused" (see CSS section 11) so the phone does no needless work.
-   -------------------------------------------------------------------------- */
+   the class "is-paused" (CSS section 11) so the phone does no needless work. ===== */
 function initPauseOffscreen() {
   if (!("IntersectionObserver" in window)) return;
 
   const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-paused", !entry.isIntersecting);
-      });
-    },
+    (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-paused", !entry.isIntersecting)),
     { rootMargin: "100px 0px" }
   );
 
-  document
-    .querySelectorAll(".experience-section, .info-section")
-    .forEach((section) => observer.observe(section));
+  document.querySelectorAll(".experience-section, .info-section").forEach((section) => observer.observe(section));
 }
 
 
-/* -----------------------------------------------------------------------------
-   3. NEON BACKGROUND
-     createShapes()  decides where every dot and hexagon starts
-     draw()          paints them
-     move()          shifts them a tiny bit
-     animate()       repeats, once per screen refresh
-   Movement uses elapsed time, so speed is the same on 60 Hz and 120 Hz screens.
-   Phones draw at 30 frames a second, which looks the same here but saves battery.
-   -------------------------------------------------------------------------- */
+/* ===== 3. NEON BACKGROUND
+   createShapes() decides where every dot and hexagon starts, draw() paints them,
+   move() shifts them a tiny bit, animate() repeats once per screen refresh.
+   Speed uses elapsed time, so it is the same on 60 Hz and 120 Hz screens.
+   Phones draw at 30 frames a second: looks the same, saves battery.
+   Glows are small pre-made pictures, not shadowBlur (shadowBlur is very slow). ===== */
 function initNeonBackground() {
   const canvas = document.getElementById("neon-bg");
   if (!canvas) return;
@@ -68,24 +55,35 @@ function initNeonBackground() {
     dotColors: [180, 210],    // colour "hue": 0 red, 120 green, 240 blue
     hexagonColors: [178, 220],
     speed: 1,                 // 0.5 = half speed, 2 = double speed
+    brightness: 0.7,          // 1 = original brightness, lower = dimmer (very dark look)
   };
   // ---------------------------------------------------
 
   const pen = canvas.getContext("2d");
   const smallScreen = window.matchMedia("(max-width: 39.99rem), (pointer: coarse)");
-  const FULL_CIRCLE = Math.PI * 2;
+  const TAU = Math.PI * 2;
   const FRAME_MS = 1000 / 60;
+  const GLOW = 9;   // glow radius in pixels
 
-  let width = 0;
-  let height = 0;
-  let dots = [];
-  let hexagons = [];
-  let animationId = 0;
-  let resizeId = 0;
-  let lastTime = 0;
+  let width = 0, height = 0, dots = [], hexagons = [], animationId = 0, resizeId = 0, lastTime = 0;
 
   const random = (min, max) => min + Math.random() * (max - min);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
+
+  // One soft glow picture per colour, made once and reused by every dot
+  const glows = {};
+  function glowFor(hue) {
+    if (glows[hue]) return glows[hue];
+    const picture = document.createElement("canvas");
+    picture.width = picture.height = GLOW * 2;
+    const ctx = picture.getContext("2d");
+    const fade = ctx.createRadialGradient(GLOW, GLOW, 0, GLOW, GLOW, GLOW);
+    fade.addColorStop(0, `hsla(${hue}, 100%, 72%, 1)`);
+    fade.addColorStop(1, `hsla(${hue}, 100%, 72%, 0)`);
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, GLOW * 2, GLOW * 2);
+    return (glows[hue] = picture);
+  }
 
   function createShapes() {
     const area = width * height;
@@ -93,60 +91,64 @@ function initNeonBackground() {
     const dotCount = Math.round(Math.min(90, Math.max(20, area / SETTINGS.areaPerDot)) * scale);
     const hexagonCount = Math.round(Math.min(24, Math.max(5, area / SETTINGS.areaPerHexagon)) * scale);
 
-    dots = Array.from({ length: dotCount }, () => ({
-      x: random(0, width),
-      y: random(0, height),
-      radius: random(0.9, 2.2),
-      moveX: random(-0.18, 0.18),
-      moveY: random(-0.12, 0.12),
-      blinkSpeed: random(0.001, 0.003),
-      blinkStart: random(0, FULL_CIRCLE),
-      hue: pick(SETTINGS.dotColors),
-    }));
+    dots = Array.from({ length: dotCount }, () => {
+      const hue = pick(SETTINGS.dotColors);
+      return {
+        x: random(0, width),
+        y: random(0, height),
+        radius: random(0.9, 2.2),
+        moveX: random(-0.18, 0.18),
+        moveY: random(-0.12, 0.12),
+        blinkSpeed: random(0.001, 0.003),
+        blinkStart: random(0, TAU),
+        color: `hsl(${hue}, 100%, 72%)`,
+        glow: glowFor(hue),
+      };
+    });
 
     hexagons = Array.from({ length: hexagonCount }, () => ({
       x: random(width * 0.1, width * 0.9),
       y: random(height * 0.1, height * 0.9),
       size: random(26, 64),
-      angle: random(0, FULL_CIRCLE),
+      angle: random(0, TAU),
       turn: random(-0.002, 0.002),
-      pulseStart: random(0, FULL_CIRCLE),
+      pulseStart: random(0, TAU),
       opacity: random(0.08, 0.18),
-      hue: pick(SETTINGS.hexagonColors),
+      color: `hsl(${pick(SETTINGS.hexagonColors)}, 100%, 70%)`,
     }));
   }
 
   function drawDot(dot, time) {
     // Math.sin goes smoothly up and down, which makes the blinking
     const blink = Math.abs(Math.sin(time * dot.blinkSpeed + dot.blinkStart));
-    const color = `hsla(${dot.hue}, 100%, 72%, ${0.25 + blink * 0.5})`;
+    const alpha = (0.25 + blink * 0.5) * SETTINGS.brightness;
 
+    pen.globalAlpha = alpha * 0.6;
+    pen.drawImage(dot.glow, dot.x - GLOW, dot.y - GLOW);   // soft glow
+    pen.globalAlpha = alpha;
+    pen.fillStyle = dot.color;
     pen.beginPath();
-    pen.arc(dot.x, dot.y, dot.radius, 0, FULL_CIRCLE);
-    pen.fillStyle = color;
-    pen.shadowColor = color;
-    pen.shadowBlur = 10;
+    pen.arc(dot.x, dot.y, dot.radius, 0, TAU);              // bright centre
     pen.fill();
   }
 
   function drawHexagon(hexagon, time) {
     const glow = Math.abs(Math.sin(time * 0.001 + hexagon.pulseStart));
-    const color = `hsla(${hexagon.hue}, 100%, 70%, ${hexagon.opacity + glow * 0.08})`;
+    const alpha = (hexagon.opacity + glow * 0.08) * SETTINGS.brightness;
 
     pen.beginPath();
     for (let corner = 0; corner < 6; corner += 1) {
-      const angle = hexagon.angle + (FULL_CIRCLE / 6) * corner;
-      pen.lineTo(
-        hexagon.x + Math.cos(angle) * hexagon.size,
-        hexagon.y + Math.sin(angle) * hexagon.size
-      );
+      const angle = hexagon.angle + (TAU / 6) * corner;
+      pen.lineTo(hexagon.x + Math.cos(angle) * hexagon.size, hexagon.y + Math.sin(angle) * hexagon.size);
     }
     pen.closePath();
-    pen.strokeStyle = color;
+    pen.strokeStyle = hexagon.color;
+    pen.globalAlpha = alpha * 0.4;
+    pen.lineWidth = 6;
+    pen.stroke();                                           // soft glow
+    pen.globalAlpha = alpha;
     pen.lineWidth = 1.2;
-    pen.shadowColor = color;
-    pen.shadowBlur = 12;
-    pen.stroke();
+    pen.stroke();                                           // sharp line
   }
 
   function draw(time) {
@@ -170,17 +172,14 @@ function initNeonBackground() {
       else if (dot.y > height + 10) dot.y = -10;
     });
 
-    hexagons.forEach((hexagon) => {
-      hexagon.angle += hexagon.turn * amount;
-    });
+    hexagons.forEach((hexagon) => { hexagon.angle += hexagon.turn * amount; });
   }
 
   function animate(time) {
     animationId = requestAnimationFrame(animate);
 
-    const frameGap = smallScreen.matches ? 1000 / 30 : 0;
     const elapsed = time - lastTime;
-    if (elapsed < frameGap) return;           // skip this frame
+    if (elapsed < (smallScreen.matches ? 28 : 0)) return;   // phones: skip every other frame
 
     // Cap the step so a tab that was asleep doesn't make the dots jump
     move(Math.min(elapsed / FRAME_MS, 4));
@@ -230,10 +229,8 @@ function initNeonBackground() {
 }
 
 
-/* -----------------------------------------------------------------------------
-   4. CONTACT FORM
-   Checks the fields, then sends the message without leaving the page.
-   -------------------------------------------------------------------------- */
+/* ===== 4. CONTACT FORM
+   Checks the fields, then sends the message without leaving the page. ===== */
 function initContactForm() {
   const form = document.getElementById("ts-contact-form");
   if (!form) return;
@@ -242,20 +239,16 @@ function initContactForm() {
   const button = form.querySelector(".ts-contact__button");
   const buttonText = button.textContent;
   const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const filled = (value) => value.trim() !== "";
 
-  // One entry per required field
+  // One entry per required field: its id and the rule it must pass
   const fields = [
-    { id: "ts-name",    isValid: (value) => value.trim() !== "" },
-    { id: "ts-email",   isValid: (value) => EMAIL.test(value.trim()) },
-    { id: "ts-message", isValid: (value) => value.trim() !== "" },
-  ].map((field) => {
-    const input = document.getElementById(field.id);
-    return {
-      ...field,
-      input,
-      error: document.getElementById(`${field.id}-error`),
-      wrapper: input.closest(".ts-field"),
-    };
+    ["ts-name", filled],
+    ["ts-email", (value) => EMAIL.test(value.trim())],
+    ["ts-message", filled],
+  ].map(([id, isValid]) => {
+    const input = document.getElementById(id);
+    return { isValid, input, error: document.getElementById(`${id}-error`), wrapper: input.closest(".ts-field") };
   });
 
   function showStatus(type, text) {
@@ -265,13 +258,13 @@ function initContactForm() {
   }
 
   // Shows or clears the error for one field. Returns true when the field is fine.
-  function check(field) {
-    const ok = field.isValid(field.input.value);
-    field.wrapper.classList.toggle("has-error", !ok);
-    field.input.setAttribute("aria-invalid", String(!ok));
-    field.error.hidden = ok;
-    if (ok) field.input.removeAttribute("aria-describedby");
-    else field.input.setAttribute("aria-describedby", field.error.id);
+  function check({ isValid, input, error, wrapper }) {
+    const ok = isValid(input.value);
+    wrapper.classList.toggle("has-error", !ok);
+    input.setAttribute("aria-invalid", String(!ok));
+    error.hidden = ok;
+    if (ok) input.removeAttribute("aria-describedby");
+    else input.setAttribute("aria-describedby", error.id);
     return ok;
   }
 
@@ -288,10 +281,7 @@ function initContactForm() {
 
     // Check every field (no early exit) so all errors show at once
     const firstBad = fields.filter((field) => !check(field))[0];
-    if (firstBad) {
-      firstBad.input.focus();
-      return;
-    }
+    if (firstBad) return firstBad.input.focus();
 
     button.disabled = true;
     button.textContent = "Sending…";
@@ -316,14 +306,12 @@ function initContactForm() {
 }
 
 
-/* =============================================================================
-   STICKY HIGHLIGHTS: paste at the end of js/main.js
-   1. Tabs (click, arrow keys, Home, End)
-   2. Adds "is-stuck" to the menu while it is stuck under the header
-   3. After a tab change, brings the section back into view if you had
-      scrolled past its top (a shorter tab would leave you below the content)
-   ========================================================================== */
-(() => {
+/* ===== 5. HIGHLIGHTS TABS
+   a) Tabs: click, arrow keys, Home, End
+   b) Adds "is-stuck" to the menu while it is stuck under the header
+   c) After a tab change, brings the section back into view if you had scrolled
+      past its top (a shorter tab would leave you below the content) ===== */
+function initHighlights() {
   const section = document.querySelector(".hl-section");
   if (!section) return;
 
@@ -331,12 +319,11 @@ function initContactForm() {
   const sentinel = section.querySelector(".hl-sentinel");
   const tabs = [...nav.querySelectorAll(".hl-tab")];
   const header = document.querySelector(".site-header");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const headerHeight = () => (header ? header.offsetHeight : 0);
   const behavior = () => (reduceMotion.matches ? "auto" : "smooth");
 
-  /* ---------- 1. Tabs ---------- */
+  /* ---------- a) Tabs ---------- */
   function select(tab) {
     tabs.forEach((item) => {
       const isOn = item === tab;
@@ -347,18 +334,13 @@ function initContactForm() {
 
     // Slide the menu sideways so the chosen tab is centred (menu only, not the page)
     const offset =
-      tab.getBoundingClientRect().left -
-      nav.getBoundingClientRect().left -
-      (nav.clientWidth - tab.offsetWidth) / 2;
+      tab.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - tab.offsetWidth) / 2;
     nav.scrollBy({ left: offset, behavior: behavior() });
 
     // If the top of the section is above the header, scroll back to it
     const top = section.getBoundingClientRect().top;
     if (top < headerHeight()) {
-      window.scrollTo({
-        top: window.scrollY + top - headerHeight(),
-        behavior: behavior(),
-      });
+      window.scrollTo({ top: window.scrollY + top - headerHeight(), behavior: behavior() });
     }
   }
 
@@ -384,9 +366,9 @@ function initContactForm() {
     select(tabs[next]);
   });
 
-  /* ---------- 2. "is-stuck" styling ---------- */
-  // The sentinel sits just above the menu. Once it has scrolled up behind the
-  // header, the menu is stuck.
+  /* ---------- b) "is-stuck" styling ----------
+     The sentinel sits just above the menu. Once it has scrolled up behind the
+     header, the menu is stuck. */
   if ("IntersectionObserver" in window && sentinel) {
     new IntersectionObserver(
       ([entry]) => {
@@ -396,4 +378,14 @@ function initContactForm() {
       { rootMargin: `-${headerHeight()}px 0px 0px 0px` }
     ).observe(sentinel);
   }
-})();
+}
+
+
+/* ===== 6. START EVERYTHING
+   The script is loaded with "defer", so the page is ready when these run.
+   Put // in front of a line to switch that part off. ===== */
+initYear();
+initPauseOffscreen();
+initNeonBackground();
+initContactForm();
+initHighlights();
