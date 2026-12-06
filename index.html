@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-  <!-- Page settings: title, description and the style files -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040713">
@@ -11,25 +10,22 @@
   <meta name="author" content="Ta-Seen Tahmid">
   <title>Ta-Seen Tahmid | Researcher &amp; Web Developer</title>
 
-
-  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-   -->
-  <link rel="icon" type="image/gif" href="/img/fav.gif">
-
+  <link rel="icon" type="image/gif" href="img/fav.gif">
   <link rel="stylesheet" href="css/fontAwesome.css">
   <link rel="stylesheet" href="css/main.css">
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Decorative animated background. The canvas is hidden from assistive technology. -->
+  <!-- Decorative animated background, hidden from assistive technology -->
   <div class="neon-background" aria-hidden="true"><canvas id="neon-bg"></canvas></div>
 
   <!-- ===== HEADER: photo, name, menu, email ===== -->
   <header class="site-header" id="top">
     <div class="site-header__inner">
-      <a class="brand" href="#about" aria-label="Ta-Seen Tahmid — home">
+      <a class="brand" href="#home" aria-label="Ta-Seen Tahmid — home">
         <img class="brand__image" src="img/author_01.webp" alt="" width="50" height="50">
         <span class="brand__name fx-lava">TA-SEEN TAHMID</span>
       </a>
@@ -54,7 +50,8 @@
   </a>
 
   <main id="main-content">
-    <!-- ===== HERO: greeting, introduction, buttons, photo ===== -->
+
+    <!-- ===== HERO ===== -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero__inner">
         <div class="hero__content">
@@ -76,25 +73,17 @@
 
           <!-- Social links: replace each # with your profile address -->
           <ul class="social-links" aria-label="Social profiles">
-            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook"
-                  aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter"
-                  aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"
-                  aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a>
-            </li>
-            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-            </li>
-            <i class="fa-vellum fa-solid fa-house"></i>
-            <i class="fa-vellum fa-solid fa-circle-user"></i>
+            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
           </ul>
         </div>
 
-        <!-- Your photo: change "src" to use a different picture -->
         <div class="hero__art">
           <img src="img/iMac-2.webp" alt="Portrait of Ta-Seen wearing a dark green traditional shirt" width="1086"
-            height="1448" fetchpriority="high">
+            height="1448" fetchpriority="high" decoding="async">
         </div>
       </div>
     </section>
@@ -102,7 +91,7 @@
     <!-- ===== EXPERTISE: copy one <article> block to add a card ===== -->
     <section class="expertise-section" id="expertise" aria-labelledby="expertise-title">
       <div class="section-container">
-        <h2><b>E</b> <b>X</b> <b>P</b> <b>E</b> <b>R</b> <b>T</b> <b>I</b> <b>S</b> <b>E</b></h2>
+        <h2 class="section-title section-title--spaced" id="expertise-title">Expertise</h2>
 
         <div class="expertise-grid">
           <article class="expertise-card expertise-card--research">
@@ -144,12 +133,12 @@
           </article>
         </div>
 
+        <!-- Typing speed proof: https://www.keybr.com/profile/l36pr2o -->
         <ul class="skill-list" aria-label="Technologies and tools">
           <li>Research</li>
           <li>Fast Typing (80+WPM)</li>
-          <!-- https://www.keybr.com/profile/l36pr2o -->
           <li>Comparative Analysis</li>
-          <li>Google & MS Workspace</li>
+          <li>Google &amp; MS Workspace</li>
           <li>NotebookLM V0 Claude</li>
           <li>HTML CSS SASS</li>
           <li>Windows Linux</li>
@@ -157,11 +146,10 @@
       </div>
     </section>
 
-
-    <!-- ===== EXPERIENCE CARDS ===== -->
-    <section class="experience-section" aria-labelledby="experience-title">
+    <!-- ===== SKILLS CARDS ===== -->
+    <section class="experience-section" aria-labelledby="skills-title">
       <div class="experience-wrap">
-        <h2><b>m</b> <b>y</b> <b> &nbsp; </b> <b>s</b> <b>k</b> <b>i</b> <b>l</b> <b>l</b> <b>s</b></h2>
+        <h2 class="section-title section-title--spaced" id="skills-title">My skills</h2>
 
         <div class="experience-grid">
           <article class="experience-card">
@@ -185,11 +173,11 @@
             <div class="experience-copy">
               <h3>Personal Skills</h3>
               <p>
-                ⬩➤ Public Speaking & Lecturing <br>
+                ⬩➤ Public Speaking &amp; Lecturing <br>
                 ⬩➤ Presentation Delivery<br>
-                ⬩➤ Group Discussion & Facilitation<br>
-                ⬩➤ Writing & Proofreading<br>
-                ⬩➤ Liaison & Coordination
+                ⬩➤ Group Discussion &amp; Facilitation<br>
+                ⬩➤ Writing &amp; Proofreading<br>
+                ⬩➤ Liaison &amp; Coordination
               </p>
             </div>
           </article>
@@ -214,23 +202,27 @@
             </div>
             <div class="experience-copy">
               <h3>Tools &amp; Technologies</h3>
-              <p><strong>Google ⬩➤</strong> Docs, Sheets, Slides and Forms; <br><strong>MS ⬩➤</strong> Word, Excel,
-                PowerPoint and Access; <br><strong>AI ⬩➤</strong> NotebookLM, Claude, Scispace, Manus, Marmof, and V0;
-                <strong> And ⬩➤ </strong> PS, AI, LR, Figma, Canva, Affinity, and DaVinci Resolve.
+              <p>
+                <strong>Google ⬩➤</strong> Docs, Sheets, Slides and Forms; <br>
+                <strong>MS ⬩➤</strong> Word, Excel, PowerPoint and Access; <br>
+                <strong>AI ⬩➤</strong> NotebookLM, Claude, Scispace, Manus, Marmof, and V0; <br>
+                <strong>And ⬩➤</strong> PS, AI, LR, Figma, Canva, Affinity, and DaVinci Resolve.
               </p>
             </div>
           </article>
         </div>
-        <br><br><br>
-        <h2>Things my brain has inside</h2>
-        <img width="100%" src="img/Skills.webp" alt="">
-      </div>
 
+        <div class="experience-extra">
+          <h2 class="section-title">Things my brain has inside</h2>
+          <!-- Add width and height of the real image here to stop the page jumping while it loads -->
+          <img src="img/Skills.webp" alt="Overview of my skills" loading="lazy" decoding="async">
+        </div>
+      </div>
     </section>
 
     <!-- ===== MISSION, VISION, OBJECTIVES, COORDINATION ===== -->
-    <section class="info-section">
-      <h2>MISSION - VISION - OBJECTIVES</h2>
+    <section class="info-section" aria-labelledby="info-title">
+      <h2 class="section-title" id="info-title">Mission - Vision - Objectives</h2>
       <div class="info-grid">
         <article class="info-card">
           <div class="info-icon" aria-hidden="true">🚀</div>
@@ -260,460 +252,444 @@
           <div class="info-icon" aria-hidden="true">🤝</div>
           <div class="info-text">
             <h3>COORDINATION</h3>
-            <p>Seeking to support projects and research work while growing into team coordination and leadership roles.
-            </p>
+            <p>Seeking to support projects and research work while growing into team coordination and leadership roles.</p>
           </div>
         </article>
       </div>
     </section>
+
+    <!-- ===== WORK SHOWCASE: copy one <figure> to add a screenshot, then update the "08 Screens" number ===== -->
+    <section class="showcase" id="work" aria-labelledby="showcase-title">
+      <div class="showcase__head">
+        <div>
+          <h2 class="showcase__title" id="showcase-title">WORK SHOWCASE</h2>
+          <p>A selection of website and design projects</p>
+        </div>
+        <span class="showcase__pill">08 Screens</span>
+      </div>
+
+      <div class="showcase__grid">
+        <figure class="showcase__item">
+          <img src="img/Book-1.webp" alt="Book formatting and layout design" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/m5.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/9.webp" alt="Furniture store website" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/speed%202.webp" alt="Website speed optimization" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/8.webp" alt="Clothing and furniture store website pages" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/slide.jpg" alt="Search engine optimization report" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/eco%202.webp" alt="Collection of web designs" loading="lazy" decoding="async">
+        </figure>
+        <figure class="showcase__item">
+          <img src="img/ppt.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== HIGHLIGHTS: tabs for research, jobs, qualifications, books, websites, workshops, education =====
+         TO ADD AN ITEM: copy one <article class="hl-card"> and paste it under the
+         "PASTE NEW ... HERE" comment of the same tab.
+         TO CHANGE A COLOUR: swap the hl-xxx class (violet, orange, green, blue, pink, gold)
+         on the tab button AND its panel, or on a single card.
+         The tab buttons and the panels are in the same order. Keep it that way.
+         The menu sticks under the header while you are inside this section. -->
+    <section class="hl-section" id="highlights" aria-label="Research, jobs, qualifications, books, websites, workshops and education">
+      <div class="hl-wrap">
+
+      <!-- Used by the script to know when the menu is stuck under the header -->
+      <div class="hl-sentinel" aria-hidden="true"></div>
+
+
+        <!-- Menu: aria-controls must match the panel id -->
+        <div class="hl-nav" role="tablist" aria-label="Highlights">
+          <button class="hl-tab hl-orange" role="tab" id="hl-tab-research" aria-controls="hl-panel-research"
+            aria-selected="true">Research</button>
+          <button class="hl-tab hl-violet" role="tab" id="hl-tab-jobs" aria-controls="hl-panel-jobs"
+            aria-selected="false" tabindex="-1">Jobs</button>
+          <button class="hl-tab hl-gold" role="tab" id="hl-tab-qualifications" aria-controls="hl-panel-qualifications"
+            aria-selected="false" tabindex="-1">Qualifications</button>
+          <button class="hl-tab hl-green" role="tab" id="hl-tab-books" aria-controls="hl-panel-books"
+            aria-selected="false" tabindex="-1">Books</button>
+          <button class="hl-tab hl-blue" role="tab" id="hl-tab-websites" aria-controls="hl-panel-websites"
+            aria-selected="false" tabindex="-1">Websites</button>
+          <button class="hl-tab hl-pink" role="tab" id="hl-tab-events" aria-controls="hl-panel-events"
+            aria-selected="false" tabindex="-1">Workshops</button>
+          <button class="hl-tab hl-gold" role="tab" id="hl-tab-education" aria-controls="hl-panel-education"
+            aria-selected="false" tabindex="-1">Education</button>
+        </div>
+
+        <!-- ===== RESEARCH ===== -->
+        <div class="hl-panel hl-orange" id="hl-panel-research" role="tabpanel" aria-labelledby="hl-tab-research" tabindex="0">
+          <article class="hl-card">
+            <div class="hl-head">
+              <span class="hl-date">Qualitative Paper</span>
+              <h3 class="hl-name">Speaking Without Speaking</h3>
+              <p class="hl-sub">Allegory in <em>Piers Plowman</em></p>
+            </div>
+            <div class="hl-body">
+              <p>The Safety of Allegory in <em>Piers Plowman</em> and the Consequences of Wycliffe’s Writings.</p>
+              <a class="hl-link" target="_blank" rel="noopener" href="https://doi.org/10.54536/ajlp.v1i1.8919">Read paper</a>
+            </div>
+          </article>
+
+          <article class="hl-card hl-blue">
+            <div class="hl-head">
+              <span class="hl-date">Survey Research</span>
+              <h3 class="hl-name">Acceptance or Rejection</h3>
+              <p class="hl-sub">Teachers' attitudes</p>
+            </div>
+            <div class="hl-body">
+              <p>A survey of how teachers in Bangladeshi institutions view homosexuality.</p>
+              <span class="hl-status">In Progress</span>
+            </div>
+          </article>
+
+          <article class="hl-card hl-green">
+            <div class="hl-head">
+              <span class="hl-date">Paper</span>
+              <h3 class="hl-name">Feminism on a scale</h3>
+              <p class="hl-sub">Gender dynamics in society</p>
+            </div>
+            <div class="hl-body">
+              <p>From patriarchy to equality to pseudo feminism (in Bangladesh) with religious perspectives</p>
+              <span class="hl-status">Pending</span>
+            </div>
+          </article>
+
+          <article class="hl-card hl-pink">
+            <div class="hl-head">
+              <span class="hl-date">Paper</span>
+              <h3 class="hl-name">Quran for Workaholics</h3>
+              <p class="hl-sub">Moral Guidance for Busy Lives</p>
+            </div>
+            <div class="hl-body">
+              <p>A Portion of Quran on Moving Time-pressed Towards Faith Installing Morality</p>
+              <span class="hl-status">Pending</span>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW RESEARCH CARDS HERE ▼ -->
+        </div>
+
+        <!-- ===== JOBS ===== -->
+        <div class="hl-panel hl-violet" id="hl-panel-jobs" role="tabpanel" aria-labelledby="hl-tab-jobs" tabindex="0" hidden>
+          <article class="hl-card">
+            <div class="hl-head">
+              <span class="hl-date">Sep 2024 – Dec 2024</span>
+              <h3 class="hl-name">Customer Service Officer</h3>
+              <p class="hl-sub">Genex Infosys Limited (GP Digital)</p>
+            </div>
+            <div class="hl-body">
+              <p>Answered customers through live chat, resolving queries quickly and keeping every reply clear,
+                accurate and polite.</p>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW JOB CARDS HERE ▼ -->
+        </div>
+
+        <!-- ===== QUALIFICATIONS ===== -->
+        <div class="hl-panel hl-gold" id="hl-panel-qualifications" role="tabpanel" aria-labelledby="hl-tab-qualifications"
+          tabindex="0" hidden>
+          <article class="hl-card hl-pink">
+            <div class="hl-head">
+              <span class="hl-date">Course</span>
+              <h3 class="hl-name">Quranic Arabic</h3>
+              <p class="hl-sub">Online Platforms</p>
+            </div>
+            <div class="hl-body">
+              <p>Quranic Arabic An Easy Way (English) - Udemy</p>
+              <p>Quran Bujhar Hatekhori (Understanding the Qur'an) - 10minuteschool</p>
+              <p>Easy Spoken Arabic - muktopaath.gov.bd</p>
+            </div>
+          </article>
+
+          <article class="hl-card hl-blue">
+            <div class="hl-head">
+              <span class="hl-date">Course</span>
+              <h3 class="hl-name">Advanced English Language</h3>
+              <p class="hl-sub">Dhaka International University</p>
+            </div>
+            <div class="hl-body">
+              <p>Advanced study of English grammar, vocabulary, academic writing, reading comprehension and spoken
+                communication, building fluency and accuracy at an advanced level.</p>
+              <p><strong>CGPA: 4.00 / 4.00</strong></p>
+            </div>
+          </article>
+
+          <article class="hl-card hl-green">
+            <div class="hl-head">
+              <span class="hl-date">Course</span>
+              <h3 class="hl-name">Formal English Writing</h3>
+              <p class="hl-sub">Online Platforms</p>
+            </div>
+            <div class="hl-body">
+              <p>Formal English Writing Go to the Next Level! - Udemy</p>
+              <p>Advanced English Grammar For C1/C2 Level Learners - Udemy</p>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW QUALIFICATION CARDS HERE ▼ -->
+        </div>
+
+        <!-- ===== BOOKS ===== -->
+        <div class="hl-panel hl-green" id="hl-panel-books" role="tabpanel" aria-labelledby="hl-tab-books" tabindex="0" hidden>
+          <article class="hl-card hl-violet">
+            <div class="hl-head">
+              <span class="hl-date">Contributor</span>
+              <h3 class="hl-name">IUT &amp; Engineering Admission Mastery: English</h3>
+              <p class="hl-sub">Admission test guide</p>
+            </div>
+            <div class="hl-body">
+              <p>Contributed to the English section, including the chapter on verbal analogies with rules, examples
+                and tips.</p>
+              <!-- TODO: replace # with the book link -->
+              <a class="hl-link" href="#">View book</a>
+            </div>
+          </article>
+
+          <article class="hl-card">
+            <div class="hl-head">
+              <span class="hl-date">Author</span>
+              <h3 class="hl-name">Quran for Workaholics</h3>
+              <p class="hl-sub">Moral Guidance for Busy Lives</p>
+            </div>
+            <div class="hl-body">
+              <p>Explores the relevance of Quranic principles in the context of modern, fast-paced life.</p>
+              <span class="hl-status">Under Development</span>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW BOOK CARDS HERE ▼ -->
+        </div>
+
+        <!-- ===== WEBSITES ===== -->
+        <div class="hl-panel hl-blue" id="hl-panel-websites" role="tabpanel" aria-labelledby="hl-tab-websites" tabindex="0"
+          hidden>
+          <article class="hl-card hl-green">
+            <div class="hl-head">
+              <span class="hl-date">Personal</span>
+              <h3 class="hl-name">Portfolio Website</h3>
+              <p class="hl-sub">ta-seen.gitlab.io</p>
+            </div>
+            <div class="hl-body">
+              <p>My own portfolio, built with HTML, CSS, SASS and JavaScript, mobile-first and responsive.</p>
+              <a class="hl-link" href="https://ta-seen.gitlab.io" target="_blank" rel="noopener">Visit site</a>
+            </div>
+          </article>
+
+          <article class="hl-card hl-violet">
+            <div class="hl-head">
+              <span class="hl-date">Client project</span>
+              <h3 class="hl-name">Furniture Store Website</h3>
+              <p class="hl-sub">Online store</p>
+            </div>
+            <div class="hl-body">
+              <p>A clean, responsive store website for a furniture brand, designed around easy browsing.</p>
+              <!-- TODO: replace # with the project link -->
+              <a class="hl-link" href="#">View project</a>
+            </div>
+          </article>
+
+          <article class="hl-card hl-orange">
+            <div class="hl-head">
+              <span class="hl-date">Client project</span>
+              <h3 class="hl-name">Clothing &amp; Furniture Store</h3>
+              <p class="hl-sub">Multi-page website</p>
+            </div>
+            <div class="hl-body">
+              <p>A multi-page store website covering clothing and furniture, with a consistent layout across pages.</p>
+              <!-- TODO: replace # with the project link -->
+              <a class="hl-link" href="#">View project</a>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW WEBSITE CARDS HERE ▼ -->
+        </div>
+
+        <!-- ===== WORKSHOPS & EVENTS ===== -->
+        <div class="hl-panel hl-pink" id="hl-panel-events" role="tabpanel" aria-labelledby="hl-tab-events" tabindex="0" hidden>
+          <article class="hl-card">
+            <div class="hl-head">
+              <span class="hl-date">February 2025</span>
+              <h3 class="hl-name">Smart English for Global Communication</h3>
+              <p class="hl-sub">Dhaka International University (DIU)</p>
+            </div>
+            <div class="hl-body">
+              <p>Completed a workshop that strengthened my formal writing, professional correspondence,
+                pronunciation, and spoken fluency in English.</p>
+              <p><strong>Participant - Prize Winner</strong></p>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW EVENT CARDS HERE ▼ -->
+        </div>
+
+        <!-- ===== EDUCATION ===== -->
+        <div class="hl-panel hl-gold" id="hl-panel-education" role="tabpanel" aria-labelledby="hl-tab-education" tabindex="0"
+          hidden>
+          <article class="hl-card hl-violet">
+            <div class="hl-head">
+              <span class="hl-date">2026</span>
+              <h3 class="hl-name">Bachelor of Arts (Honours) in English</h3>
+              <p class="hl-sub">Dhaka International University (DIU)</p>
+            </div>
+            <div class="hl-body">
+              <p>Studied English language and literature, and carried out independent research alongside the degree.
+                Participated in over 80 Assignment projects &amp; Presentations.</p>
+              <p><strong>CGPA: 3.58 / 4.00</strong></p>
+            </div>
+          </article>
+
+          <article class="hl-card hl-orange">
+            <div class="hl-head">
+              <span class="hl-date">2020</span>
+              <h3 class="hl-name">Higher Secondary Certificate (HSC)</h3>
+              <p class="hl-sub">Habibullah Bahar University College (HBUC)</p>
+            </div>
+            <div class="hl-body">
+              <p>Business Studies - <strong>GPA: 4.08 / 5.00</strong></p>
+            </div>
+          </article>
+
+          <article class="hl-card hl-green">
+            <div class="hl-head">
+              <span class="hl-date">2018</span>
+              <h3 class="hl-name">Secondary School Certificate (SSC)</h3>
+              <p class="hl-sub">T&amp;T High School &amp; College</p>
+            </div>
+            <div class="hl-body">
+              <p>Business Studies - <strong>GPA: 3.61 / 5.00</strong></p>
+            </div>
+          </article>
+
+          <!-- ▼ PASTE NEW EDUCATION CARDS HERE ▼ -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACT FORM ===== -->
+    <section class="ts-contact" id="contact" aria-labelledby="ts-contact-title">
+      <div class="ts-contact__inner">
+
+        <aside class="ts-contact__info">
+          <h3 class="ts-contact__info-title">Let’s work together</h3>
+          <p class="ts-contact__info-text">
+            I’m open to academic research support, written projects,
+            and web design work. Share a few details and I’ll get back to you by email.
+          </p>
+          <p class="ts-contact__info-text">Replies usually come within a day or two.</p>
+        </aside>
+
+        <header class="ts-contact__head">
+          <h2 class="section-title ts-contact__title" id="ts-contact-title">Send me a message</h2>
+          <p class="ts-contact__lead">Tell me about your project or question. I’ll reply by email.</p>
+        </header>
+
+        <form class="ts-contact__form" id="ts-contact-form" action="https://formspree.io/f/xppdgreg" method="POST"
+          novalidate>
+
+          <div class="ts-field">
+            <label for="ts-name">Your name</label>
+            <input type="text" id="ts-name" name="name" autocomplete="name" required>
+            <p class="ts-field__error" id="ts-name-error" hidden>Please enter your name.</p>
+          </div>
+
+          <div class="ts-field">
+            <label for="ts-email">Your email</label>
+            <input type="email" id="ts-email" name="email" autocomplete="email" inputmode="email" required>
+            <p class="ts-field__error" id="ts-email-error" hidden>Please enter a valid email address so I can reply.</p>
+          </div>
+
+          <div class="ts-field">
+            <label for="ts-subject">Subject <span class="ts-field__optional">(optional)</span></label>
+            <input type="text" id="ts-subject" name="subject">
+          </div>
+
+          <div class="ts-field">
+            <label for="ts-message">Message</label>
+            <textarea id="ts-message" name="message" rows="6" required></textarea>
+            <p class="ts-field__error" id="ts-message-error" hidden>Please write a message.</p>
+          </div>
+
+          <!-- Spam trap: real visitors never see or fill this -->
+          <div class="ts-contact__trap" aria-hidden="true">
+            <label for="ts-website">Leave this field empty</label>
+            <input type="text" id="ts-website" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- Subject line you will see in your inbox -->
+          <input type="hidden" name="_subject" value="New message from ta-seents.github.io">
+
+          <button class="ts-contact__button" type="submit">Send message</button>
+
+          <p class="ts-contact__status" id="ts-contact-status" role="status" aria-live="polite" hidden></p>
+        </form>
+
+      </div>
+    </section>
+
   </main>
 
-  <!-- ===== WORK SHOWCASE: copy one <figure> block to add a screenshot,
-         then update the "08 Screens" number ===== -->
-  <section class="showcase" id="work" aria-labelledby="showcase-title">
-    <div class="showcase__head">
-      <div>
-        <h1 id="Section-heaings">WORK SHOWCASE</h1>
-        <p>A selection of website and design projects</p>
-      </div>
-      <span class="showcase__pill">08 Screens</span>
-    </div>
-
-    <div class="showcase__grid">
-      <figure class="showcase__item">
-        <img src="img/Book-1.webp" alt="Book formatting and layout design" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/m5.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/9.webp" alt="Furniture store website" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/speed%202.webp" alt="Website speed optimization" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/8.webp" alt="Clothing and furniture store website pages" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/slide.jpg" alt="Search engine optimization report" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/eco%202.webp" alt="Collection of web designs" loading="lazy" decoding="async">
-      </figure>
-      <figure class="showcase__item">
-        <img src="img/ppt.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
-      </figure>
-    </div>
-  </section>
-
-  <!-- Work Showcase -->
-  <!-- ===== HIGHLIGHTS: tabs for jobs, research, books, websites, events, education =====
-     Paste this right after the "WORK SHOWCASE" section and before the contact section.
-     Styles: highlights.css (added to css/main.css). Script: highlights.js (added to js/main.js).
-
-     TO ADD AN ITEM: copy one <article class="sc-card"> and paste it under the
-     "PASTE NEW ... HERE" comment of the same tab.
-     TO CHANGE A COLOUR: swap the sc-xxx class (violet, orange, green, blue, pink, gold)
-     on the tab button AND its panel, or on a single card. -->
-  <section class="sc-section" id="highlights" aria-label="Jobs, research, books, websites, events and education">
-    <div class="sc-wrap">
-
-      <!-- Menu: aria-controls must match the panel id -->
-      <div class="sc-nav" role="tablist" aria-label="Highlights">
-        <button class="sc-tab sc-orange" role="tab" id="tab-research" aria-controls="panel-research"
-          aria-selected="true">Research</button>
-        <button class="sc-tab sc-violet" role="tab" id="tab-jobs" aria-controls="panel-jobs" aria-selected="false"
-          tabindex="-1">Jobs</button>
-        <button class="sc-tab sc-gold" role="tab" id="tab-qualifications" aria-controls="panel-qualifications"
-          aria-selected="false" tabindex="-1">Qualifications</button>
-        <button class="sc-tab sc-green" role="tab" id="tab-books" aria-controls="panel-books" aria-selected="false"
-          tabindex="-1">Books</button>
-        <button class="sc-tab sc-blue" role="tab" id="tab-websites" aria-controls="panel-websites" aria-selected="false"
-          tabindex="-1">Websites</button>
-        <button class="sc-tab sc-pink" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="false"
-          tabindex="-1">Workshops</button>
-        <button class="sc-tab sc-gold" role="tab" id="tab-education" aria-controls="panel-education"
-          aria-selected="false" tabindex="-1">Education</button>
-
-
-      </div>
-
-
-
-      <div class="sc-panel sc-violet" id="panel-qualifications" role="tabpanel" aria-labelledby="tab-qualifications"
-        tabindex="0" hidden>
-        <article class="sc-card sc-pink">
-          <div class="sc-head">
-            <span class="sc-date">Course</span>
-            <h3 class="sc-name">Quranic Arabic</h3>
-            <p class="sc-sub">Online Platforms</p>
-          </div>
-          <div class="sc-body">
-            <p> Quranic Arabic An Easy Way (English) - Udemy</p>
-            <p> Quran Bujhar Hatekhori (Understanding the Qur'an) - 10minuteschool</p>
-            <p> Easy Spoken Arabic - muktopaath.gov.bd</p>
-          </div>
-        </article>
-
-        <article class="sc-card sc-blue">
-          <div class="sc-head">
-            <span class="sc-date">Course</span>
-            <h3 class="sc-name">Advanced English Language</h3>
-            <p class="sc-sub">Dhaka International University</p>
-          </div>
-          <div class="sc-body">
-            <p>Advanced study of English grammar, vocabulary, academic writing, reading comprehension and spoken
-              communication, building fluency and accuracy at an advanced level.</p>
-            <p><strong>CGPA: 4.00 / 4.00</strong></p>
-          </div>
-        </article>
-
-        <article class="sc-card sc-green">
-          <div class="sc-head">
-            <span class="sc-date">Course</span>
-            <h3 class="sc-name">Formal English Writing</h3>
-            <p class="sc-sub">Online Platforms</p>
-          </div>
-          <div class="sc-body">
-            <p>Formal English Writing Go to the Next Level! - Udemy</p>
-            <p>Advanced English Grammar For C1/C2 Level Learners - Udemy</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- ===== RESEARCH ===== -->
-      <div class="sc-panel sc-orange" id="panel-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0">
-        <article class="sc-card">
-          <div class="sc-head">
-            <span class="sc-date">Qualitative Paper</span>
-            <h3 class="sc-name">Speaking Without Speaking</h3>
-            <p class="sc-sub">Allegory in <em>Piers Plowman</em></p>
-          </div>
-          <div class="sc-body">
-            <p>The Safety of Allegory in <em>Piers Plowman</em> and the Consequences of Wycliffe’s Writings.</p>
-            <a class="sc-link" target="_blank" href="https://doi.org/10.54536/ajlp.v1i1.8919">Read paper</a>
-          </div>
-        </article>
-
-        <article class="sc-card sc-blue">
-          <div class="sc-head">
-            <span class="sc-date">Survey Research</span>
-            <h3 class="sc-name">Acceptance or Rejection</h3>
-            <p class="sc-sub">Teachers' attitudes</p>
-          </div>
-          <div class="sc-body">
-            <p>A survey of how teachers in Bangladeshi institutions view homosexuality.</p>
-            <a class="sc-link" href="#">In Progress</a>
-          </div>
-        </article>
-
-        <article class="sc-card sc-green">
-          <div class="sc-head">
-            <span class="sc-date">Paper</span>
-            <h3 class="sc-name">Feminism on a scale</h3>
-            <p class="sc-sub">Gender dynamics in society</p>
-          </div>
-          <div class="sc-body">
-            <p>From patriarchy to equality to pseudo feminism (in Bangladesh) with religious perspectives</p>
-            <a class="sc-link" href="#">Pending</a>
-          </div>
-        </article>
-
-        <article class="sc-card sc-pink">
-          <div class="sc-head">
-            <span class="sc-date">Paper</span>
-            <h3 class="sc-name">Quran for Workaholics</h3>
-            <p class="sc-sub">Moral Guidance for Busy Lives</p>
-          </div>
-          <div class="sc-body">
-            <p>A Portion of Quran on Moving Time-pressed Towards Faith Installing Morality</p>
-            <a class="sc-link" href="#">Pending</a>
-          </div>
-        </article>
-
-        <!-- ▼ PASTE NEW RESEARCH CARDS HERE ▼ -->
-      </div>
-
-
-      <!-- ===== JOBS ===== -->
-      <div class="sc-panel sc-violet" id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs" tabindex="" hidden>
-        <article class="sc-card">
-          <div class="sc-head">
-            <span class="sc-date">Sep 2024 – Dec 2024</span>
-            <h3 class="sc-name">Customer Service Officer</h3>
-            <p class="sc-sub">Genex Infosys Limited (GP Digital)</p>
-          </div>
-          <div class="sc-body">
-            <p>Answered customers through live chat, resolving queries quickly and keeping every reply clear, accurate
-              and polite.</p>
-          </div>
-        </article>
-
-        <!-- ▼ PASTE NEW JOB CARDS HERE ▼ -->
-      </div>
-
-      <!-- ===== BOOKS ===== -->
-      <div class="sc-panel sc-green" id="panel-books" role="tabpanel" aria-labelledby="tab-books" tabindex="0" hidden>
-        <article class="sc-card sc-violet">
-          <div class="sc-head">
-            <span class="sc-date">Contributor</span>
-            <h3 class="sc-name">IUT &amp; Engineering Admission Mastery: English</h3>
-            <p class="sc-sub">Admission test guide</p>
-          </div>
-          <div class="sc-body">
-            <p>Contributed to the English section, including the chapter on verbal analogies with rules, examples and
-              tips.</p>
-            <a class="sc-link" href="#">View book</a>
-          </div>
-        </article>
-
-        <article class="sc-card">
-          <div class="sc-head">
-            <span class="sc-date">Author</span>
-            <h3 class="sc-name">Quran for Workaholics </h3>
-            <p class="sc-sub">Moral Guidance for Busy Lives</p>
-          </div>
-          <div class="sc-body">
-            <p>Explores the relevance of Quranic principles in the context of modern, fast-paced life.</p>
-            <a class="sc-link" href="#">Under Development</a>
-          </div>
-        </article>
-        <!-- ▼ PASTE NEW BOOK CARDS HERE ▼ -->
-      </div>
-
-      <!-- ===== WEBSITES (3) ===== -->
-      <div class="sc-panel sc-blue" id="panel-websites" role="tabpanel" aria-labelledby="tab-websites" tabindex="0"
-        hidden>
-        <article class="sc-card sc-green">
-          <div class="sc-head">
-            <span class="sc-date">Personal</span>
-            <h3 class="sc-name">Portfolio Website</h3>
-            <p class="sc-sub">ta-seen.gitlab.io</p>
-          </div>
-          <div class="sc-body">
-            <p>My own portfolio, built with HTML, CSS, SASS and JavaScript, mobile-first and responsive.</p>
-            <a class="sc-link" href="https://ta-seen.gitlab.io" target="_blank" rel="noopener">Visit site</a>
-          </div>
-        </article>
-
-        <article class="sc-card sc-violet">
-          <div class="sc-head">
-            <span class="sc-date">Client project</span>
-            <h3 class="sc-name">Furniture Store Website</h3>
-            <p class="sc-sub">Online store</p>
-          </div>
-          <div class="sc-body">
-            <p>A clean, responsive store website for a furniture brand, designed around easy browsing.</p>
-            <a class="sc-link" href="#">View project</a>
-          </div>
-        </article>
-
-        <article class="sc-card sc-orange">
-          <div class="sc-head">
-            <span class="sc-date">Client project</span>
-            <h3 class="sc-name">Clothing &amp; Furniture Store</h3>
-            <p class="sc-sub">Multi-page website</p>
-          </div>
-          <div class="sc-body">
-            <p>A multi-page store website covering clothing and furniture, with a consistent layout across pages.</p>
-            <a class="sc-link" href="#">View project</a>
-          </div>
-        </article>
-
-        <!-- ▼ PASTE NEW WEBSITE CARDS HERE ▼ -->
-      </div>
-
-      <!-- ===== WORKSHOPS & EVENTS ===== -->
-      <div class="sc-panel sc-pink" id="panel-events" role="tabpanel" aria-labelledby="tab-events" tabindex="0" hidden>
-        <article class="sc-card">
-          <div class="sc-head">
-            <span class="sc-date">February 2025</span>
-            <h3 class="sc-name">Smart English for Global Communication</h3>
-            <p class="sc-sub">Dhaka International University (DIU)</p>
-          </div>
-          <div class="sc-body">
-            <p>Completed a workshop that strengthened my formal writing, professional correspondence, pronunciation, and
-              spoken fluency in English.</p>
-              <p><strong>Participant - Prize Winner</strong></p>
-          </div>
-        </article>
-
-        <!-- ▼ PASTE NEW EVENT CARDS HERE ▼ -->
-      </div>
-
-      <!-- ===== EDUCATION (3) ===== -->
-      <div class="sc-panel sc-gold" id="panel-education" role="tabpanel" aria-labelledby="tab-education" tabindex="0"
-        hidden>
-        <article class="sc-card sc-violet">
-          <div class="sc-head">
-            <span class="sc-date">2026</span>
-            <h3 class="sc-name">Bachelor of Arts (Honours) in English</h3>
-            <p class="sc-sub">Dhaka International University (DIU)</p>
-          </div>
-          <div class="sc-body">
-            <p>Studied English language and literature, and carried out independent research alongside the degree. Participated in over 80 Assignment projects & Presentations.</p>
-            <p><strong>CGPA: 3.58 / 4.00</strong></p>
-          </div>
-        </article>
-
-        <!-- Placeholder: replace the name, years and text -->
-        <article class="sc-card sc-orange">
-          <div class="sc-head">
-            <span class="sc-date">2020</span>
-            <h3 class="sc-name">Higher Secondary Certificate (HSC)</h3>
-            <p class="sc-sub">Habibullah Bahar University College (HBUC)</p>
-          </div>
-          <div class="sc-body">
-            <p>Business Studies - <strong>GPA: 4.08 / 5.00</strong></p>
-          </div>
-        </article>
-
-        <!-- Placeholder: replace the name, years and text -->
-        <article class="sc-card sc-green">
-          <div class="sc-head">
-            <span class="sc-date">2018</span>
-            <h3 class="sc-name">Secondary School Certificate (SSC)</h3>
-            <p class="sc-sub">T&T High School & College</p>
-          </div>
-          <div class="sc-body">
-            <p>Business Studies - <strong>GPA: 3.61 / 5.00</strong></p>
-          </div>
-        </article>
-
-        <!-- ▼ PASTE NEW EDUCATION CARDS HERE ▼ -->
-      </div>
-
-    </div>
-  </section>
-  <!-- ===== END HIGHLIGHTS ===== -->
-  <!-- Work Showcase -->
-
-  <!-- ===== CONTACT SECTION: paste where you want it (e.g. just above the footer) ===== -->
-  <section class="ts-contact" id="contact" aria-labelledby="ts-contact-title">
-
-    <div class="ts-contact__inner">
-
-      <aside class="ts-contact__info">
-        <h3 class="ts-contact__info-title">Let’s work together</h3>
-        <p class="ts-contact__info-text">
-          I’m open to academic research support, written projects,
-          and web design work. Share a few details and I’ll get back to you by email.
-        </p>
-        <p class="ts-contact__info-text">
-          Replies usually come within a day or two.
-        </p>
-      </aside>
-
-
-      <header class="ts-contact__head">
-        <h2 class="ts-contact__title" id="ts-contact-title">Send me a message</h2>
-        <p class="ts-contact__lead">Tell me about your project or question. I’ll reply by email.</p>
-      </header>
-
-      <form class="ts-contact__form" id="ts-contact-form" action="https://formspree.io/f/xppdgreg" method="POST"
-        novalidate>
-
-        <div class="ts-field">
-          <label for="ts-name">Your name</label>
-          <input type="text" id="ts-name" name="name" autocomplete="name" required>
-          <p class="ts-field__error" id="ts-name-error" hidden>Please enter your name.</p>
-        </div>
-
-        <div class="ts-field">
-          <label for="ts-email">Your email</label>
-          <input type="email" id="ts-email" name="email" autocomplete="email" inputmode="email" required>
-          <p class="ts-field__error" id="ts-email-error" hidden>Please enter a valid email address so I can reply.</p>
-        </div>
-
-        <div class="ts-field">
-          <label for="ts-subject">Subject <span class="ts-field__optional">(optional)</span></label>
-          <input type="text" id="ts-subject" name="subject">
-        </div>
-
-        <div class="ts-field">
-          <label for="ts-message">Message</label>
-          <textarea id="ts-message" name="message" rows="6" required></textarea>
-          <p class="ts-field__error" id="ts-message-error" hidden>Please write a message.</p>
-        </div>
-
-        <!-- Spam trap: real visitors never see or fill this -->
-        <div class="ts-contact__trap" aria-hidden="true">
-          <label for="ts-website">Leave this field empty</label>
-          <input type="text" id="ts-website" name="_gotcha" tabindex="-1" autocomplete="off">
-        </div>
-
-        <!-- Email subject line you will see in your inbox -->
-        <input type="hidden" name="_subject" value="New message from ta-seents.github.io">
-
-        <button class="ts-contact__button" type="submit">Send message</button>
-
-        <p class="ts-contact__status" id="ts-contact-status" role="status" aria-live="polite" hidden></p>
-      </form>
-
-    </div>
-  </section>
-  <!-- ===== END CONTACT SECTION ===== -->
-
-  <!-- ===== FOOTER: about, services, contact ===== -->
-  <footer class="site-footer" id="contact">
+  <!-- ===== FOOTER: services, contact, about ===== -->
+  <footer class="site-footer" id="footer">
     <div class="site-footer__main">
 
-
       <section class="site-footer__column" id="services" aria-labelledby="footer-services-title">
-        <h1 id="footer-services-title">What Can I Help With</h1>
-        <ul class="site-footer__list" style="text-transform: capitalize;">
+        <h2 class="site-footer__title" id="footer-services-title">What Can I Help With</h2>
+        <ul class="site-footer__list">
           <li>Academic Research Works</li>
-          <li>Public Speaking & Lecturing</li>
-          <li>English Writing & Proofreading</li>
-          <li>Islamic Research & Arabic Langage</li>
+          <li>Public Speaking &amp; Lecturing</li>
+          <li>English Writing &amp; Proofreading</li>
+          <li>Islamic Research &amp; Arabic Language</li>
           <li>Custom Website with WP/HTML</li>
-          <li>Github Pages & Web Optimization</li>
+          <li>GitHub Pages &amp; Web Optimization</li>
         </ul>
       </section>
 
       <section class="site-footer__column" aria-labelledby="footer-contact-title">
-        <h1 id="footer-contact-title">Contact Ta-Seen</h1>
+        <h2 class="site-footer__title" id="footer-contact-title">Contact Ta-Seen</h2>
         <address class="site-footer__contact">
-          <a href="tel:+8801540355527"> <i class="fa fa-phone"></i> &nbsp;+880 1540-355527</a>
-          <a href="mailto:ta-seen@gmx.com"> <i class="fa fa-envelope"></i> &nbsp;ta-seen@gmx.com</a>
-          <a href="mailto:md.taseen.tahmid@gmail.com"> <i class="fa fa-envelope"></i>
+          <a href="tel:+8801540355527"><i class="fa fa-phone" aria-hidden="true"></i> &nbsp;+880 1540-355527</a>
+          <a href="mailto:ta-seen@gmx.com"><i class="fa fa-envelope" aria-hidden="true"></i> &nbsp;ta-seen@gmx.com</a>
+          <a href="mailto:md.taseen.tahmid@gmail.com"><i class="fa fa-envelope" aria-hidden="true"></i>
             &nbsp;md.taseen.tahmid@gmail.com</a>
         </address>
 
         <!-- Social links: replace each # with your profile address -->
         <ul class="social-links social-links--footer" aria-label="Social profiles">
-          <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook"
-                aria-hidden="true"></i></a></li>
-          <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
-          </li>
-          <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"
-                aria-hidden="true"></i></a></li>
-          <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a>
-          </li>
-          <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-          </li>
+          <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
         </ul>
       </section>
 
       <section class="site-footer__column" aria-labelledby="footer-about-title">
-        <h1 id="footer-about-title">About Ta-Seen</h1>
-        <p>An independent researcher with strengths in academic research, clear communication, comparative analysis, and
-          team support. Quick to adopt new tools and subjects.</p>
+        <h2 class="site-footer__title" id="footer-about-title">About Ta-Seen</h2>
+        <p>An independent researcher with strengths in academic research, clear communication, comparative analysis,
+          and team support. Quick to adopt new tools and subjects.</p>
         <img class="site-footer__signature" src="img/sign.png" alt="" width="522" height="349" loading="lazy"
           decoding="async">
       </section>
     </div>
 
     <div class="site-footer__bottom">
-      <p>&copy;
-        <script>document.write(new Date().getFullYear())</script> Md. Ta-Seen Tahmid Sujon. All rights reserved.
-      </p>
+      <p>&copy; <span id="year">2026</span> Md. Ta-Seen Tahmid Sujon. All rights reserved.</p>
     </div>
   </footer>
-
-  <!-- Moving background animation -->
-  <script src="js/main.js" defer></script>
 </body>
 
 </html>

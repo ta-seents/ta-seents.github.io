@@ -1,15 +1,67 @@
 /* =============================================================================
-   How it works:
-     1. createShapes()  decides where every dot and hexagon starts
-     2. draw()          paints them
-     3. move()          shifts them a tiny bit
-     4. animate()       repeats steps 2 and 3, about 60 times a second or more
+   TA-SEEN PORTFOLIO: SCRIPT
+   Loaded once from index.html with <script src="js/main.js" defer></script>
+
+   CONTENTS
+   1. Footer year
+   2. Pause animations that are off screen
+   3. Neon background (dots and hexagons)
+   4. Contact form
+   5. Highlights tabs
    ========================================================================== */
 
-(() => {
-  "use strict";
+"use strict";
 
-  // ---- SETTINGS: change these to adjust the look -----------------------------
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+
+/* -----------------------------------------------------------------------------
+   1. FOOTER YEAR
+   Replaces document.write(), which blocks the page while it loads.
+   -------------------------------------------------------------------------- */
+function initYear() {
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+}
+
+
+/* -----------------------------------------------------------------------------
+   2. PAUSE ANIMATIONS THAT ARE OFF SCREEN
+   The glowing cards animate forever. While their section is not visible we add
+   the class "is-paused" (see CSS section 11) so the phone does no needless work.
+   -------------------------------------------------------------------------- */
+function initPauseOffscreen() {
+  if (!("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-paused", !entry.isIntersecting);
+      });
+    },
+    { rootMargin: "100px 0px" }
+  );
+
+  document
+    .querySelectorAll(".experience-section, .info-section")
+    .forEach((section) => observer.observe(section));
+}
+
+
+/* -----------------------------------------------------------------------------
+   3. NEON BACKGROUND
+     createShapes()  decides where every dot and hexagon starts
+     draw()          paints them
+     move()          shifts them a tiny bit
+     animate()       repeats, once per screen refresh
+   Movement uses elapsed time, so speed is the same on 60 Hz and 120 Hz screens.
+   Phones draw at 30 frames a second, which looks the same here but saves battery.
+   -------------------------------------------------------------------------- */
+function initNeonBackground() {
+  const canvas = document.getElementById("neon-bg");
+  if (!canvas) return;
+
+  // ---- SETTINGS: change these to adjust the look ----
   const SETTINGS = {
     areaPerDot: 35000,        // smaller number = more dots
     areaPerHexagon: 180000,   // smaller number = more hexagons
@@ -17,31 +69,29 @@
     hexagonColors: [178, 220],
     speed: 1,                 // 0.5 = half speed, 2 = double speed
   };
-  // ---------------------------------------------------------------------------
+  // ---------------------------------------------------
 
-  const canvas = document.getElementById("neon-bg");
-  if (!canvas) return;                      // no canvas on this page: stop
-
-  const pen = canvas.getContext("2d");      // the tool used for drawing
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pen = canvas.getContext("2d");
+  const smallScreen = window.matchMedia("(max-width: 39.99rem), (pointer: coarse)");
   const FULL_CIRCLE = Math.PI * 2;
+  const FRAME_MS = 1000 / 60;
 
   let width = 0;
   let height = 0;
   let dots = [];
   let hexagons = [];
   let animationId = 0;
+  let resizeId = 0;
+  let lastTime = 0;
 
-  // A random number between min and max
   const random = (min, max) => min + Math.random() * (max - min);
-
-  // A random item from a list
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
   function createShapes() {
     const area = width * height;
-    const dotCount = Math.min(90, Math.max(20, Math.floor(area / SETTINGS.areaPerDot)));
-    const hexagonCount = Math.min(24, Math.max(5, Math.floor(area / SETTINGS.areaPerHexagon)));
+    const scale = smallScreen.matches ? 0.6 : 1;   // fewer shapes on phones
+    const dotCount = Math.round(Math.min(90, Math.max(20, area / SETTINGS.areaPerDot)) * scale);
+    const hexagonCount = Math.round(Math.min(24, Math.max(5, area / SETTINGS.areaPerHexagon)) * scale);
 
     dots = Array.from({ length: dotCount }, () => ({
       x: random(0, width),
@@ -51,7 +101,7 @@
       moveY: random(-0.12, 0.12),
       blinkSpeed: random(0.001, 0.003),
       blinkStart: random(0, FULL_CIRCLE),
-      color: pick(SETTINGS.dotColors),
+      hue: pick(SETTINGS.dotColors),
     }));
 
     hexagons = Array.from({ length: hexagonCount }, () => ({
@@ -62,26 +112,26 @@
       turn: random(-0.002, 0.002),
       pulseStart: random(0, FULL_CIRCLE),
       opacity: random(0.08, 0.18),
-      color: pick(SETTINGS.hexagonColors),
+      hue: pick(SETTINGS.hexagonColors),
     }));
   }
 
   function drawDot(dot, time) {
-    // Math.sin goes smoothly up and down, which creates the blinking
+    // Math.sin goes smoothly up and down, which makes the blinking
     const blink = Math.abs(Math.sin(time * dot.blinkSpeed + dot.blinkStart));
-    const color = `hsla(${dot.color}, 100%, 72%, ${0.25 + blink * 0.5})`;
+    const color = `hsla(${dot.hue}, 100%, 72%, ${0.25 + blink * 0.5})`;
 
     pen.beginPath();
     pen.arc(dot.x, dot.y, dot.radius, 0, FULL_CIRCLE);
     pen.fillStyle = color;
     pen.shadowColor = color;
-    pen.shadowBlur = 10;                    // the glow
+    pen.shadowBlur = 10;
     pen.fill();
   }
 
   function drawHexagon(hexagon, time) {
     const glow = Math.abs(Math.sin(time * 0.001 + hexagon.pulseStart));
-    const color = `hsla(${hexagon.color}, 100%, 70%, ${hexagon.opacity + glow * 0.08})`;
+    const color = `hsla(${hexagon.hue}, 100%, 70%, ${hexagon.opacity + glow * 0.08})`;
 
     pen.beginPath();
     for (let corner = 0; corner < 6; corner += 1) {
@@ -100,32 +150,42 @@
   }
 
   function draw(time) {
-    pen.clearRect(0, 0, width, height);     // erase the previous picture
+    pen.clearRect(0, 0, width, height);
     hexagons.forEach((hexagon) => drawHexagon(hexagon, time));
     dots.forEach((dot) => drawDot(dot, time));
   }
 
-  function move() {
+  // "step" is 1 for a 60 fps frame, 2 for a 30 fps frame, and so on
+  function move(step) {
+    const amount = SETTINGS.speed * step;
+
     dots.forEach((dot) => {
-      dot.x += dot.moveX * SETTINGS.speed;
-      dot.y += dot.moveY * SETTINGS.speed;
+      dot.x += dot.moveX * amount;
+      dot.y += dot.moveY * amount;
 
       // A dot leaving one side comes back on the opposite side
       if (dot.x < -10) dot.x = width + 10;
-      if (dot.x > width + 10) dot.x = -10;
+      else if (dot.x > width + 10) dot.x = -10;
       if (dot.y < -10) dot.y = height + 10;
-      if (dot.y > height + 10) dot.y = -10;
+      else if (dot.y > height + 10) dot.y = -10;
     });
 
     hexagons.forEach((hexagon) => {
-      hexagon.angle += hexagon.turn * SETTINGS.speed;
+      hexagon.angle += hexagon.turn * amount;
     });
   }
 
   function animate(time) {
-    move();
+    animationId = requestAnimationFrame(animate);
+
+    const frameGap = smallScreen.matches ? 1000 / 30 : 0;
+    const elapsed = time - lastTime;
+    if (elapsed < frameGap) return;           // skip this frame
+
+    // Cap the step so a tab that was asleep doesn't make the dots jump
+    move(Math.min(elapsed / FRAME_MS, 4));
     draw(time);
-    animationId = requestAnimationFrame(animate);   // ask for the next frame
+    lastTime = time;
   }
 
   // Start moving, or show one still picture if the visitor prefers no motion
@@ -134,6 +194,7 @@
     if (reduceMotion.matches) {
       draw(0);
     } else {
+      lastTime = performance.now();
       animationId = requestAnimationFrame(animate);
     }
   }
@@ -157,122 +218,156 @@
     if (reduceMotion.matches) draw(0);
   }
 
-  window.addEventListener("resize", resize);
+  // Wait for the next frame, so a burst of resize events runs resize() once
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeId);
+    resizeId = requestAnimationFrame(resize);
+  });
   reduceMotion.addEventListener("change", start);
 
   resize();
   start();
-})();
+}
 
 
-
-
-
-
-
-
-
-
-
-
-/* Contact form: validation + send without leaving the page.
-   Paste into your main JS file, or save as contact-section.js
-   and load it with <script src="contact-section.js" defer></script> */
-
-(function () {
-  const form = document.getElementById('ts-contact-form');
+/* -----------------------------------------------------------------------------
+   4. CONTACT FORM
+   Checks the fields, then sends the message without leaving the page.
+   -------------------------------------------------------------------------- */
+function initContactForm() {
+  const form = document.getElementById("ts-contact-form");
   if (!form) return;
 
-  const status = document.getElementById('ts-contact-status');
-  const button = form.querySelector('.ts-contact__button');
+  const status = document.getElementById("ts-contact-status");
+  const button = form.querySelector(".ts-contact__button");
   const buttonText = button.textContent;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const checks = [
-    { id: 'ts-name',    test: (v) => v.trim().length > 0 },
-    { id: 'ts-email',   test: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
-    { id: 'ts-message', test: (v) => v.trim().length > 0 },
-  ];
+  // One entry per required field
+  const fields = [
+    { id: "ts-name",    isValid: (value) => value.trim() !== "" },
+    { id: "ts-email",   isValid: (value) => EMAIL.test(value.trim()) },
+    { id: "ts-message", isValid: (value) => value.trim() !== "" },
+  ].map((field) => {
+    const input = document.getElementById(field.id);
+    return {
+      ...field,
+      input,
+      error: document.getElementById(`${field.id}-error`),
+      wrapper: input.closest(".ts-field"),
+    };
+  });
 
   function showStatus(type, text) {
     status.textContent = text;
-    status.className = 'ts-contact__status is-' + type;
+    status.className = `ts-contact__status is-${type}`;
     status.hidden = false;
   }
 
-  function validate() {
-    let firstBad = null;
-    checks.forEach(({ id, test }) => {
-      const input = document.getElementById(id);
-      const error = document.getElementById(id + '-error');
-      const ok = test(input.value);
-      input.closest('.ts-field').classList.toggle('has-error', !ok);
-      input.setAttribute('aria-invalid', String(!ok));
-      if (!ok) input.setAttribute('aria-describedby', error.id);
-      else input.removeAttribute('aria-describedby');
-      error.hidden = ok;
-      if (!ok && !firstBad) firstBad = input;
-    });
-    if (firstBad) firstBad.focus();
-    return !firstBad;
+  // Shows or clears the error for one field. Returns true when the field is fine.
+  function check(field) {
+    const ok = field.isValid(field.input.value);
+    field.wrapper.classList.toggle("has-error", !ok);
+    field.input.setAttribute("aria-invalid", String(!ok));
+    field.error.hidden = ok;
+    if (ok) field.input.removeAttribute("aria-describedby");
+    else field.input.setAttribute("aria-describedby", field.error.id);
+    return ok;
   }
 
-  form.addEventListener('submit', async (event) => {
+  // Once a field shows an error, re-check it while the visitor fixes it
+  fields.forEach((field) => {
+    field.input.addEventListener("input", () => {
+      if (field.wrapper.classList.contains("has-error")) check(field);
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     status.hidden = true;
-    if (!validate()) return;
+
+    // Check every field (no early exit) so all errors show at once
+    const firstBad = fields.filter((field) => !check(field))[0];
+    if (firstBad) {
+      firstBad.input.focus();
+      return;
+    }
 
     button.disabled = true;
-    button.textContent = 'Sending…';
+    button.textContent = "Sending…";
 
     try {
       const response = await fetch(form.action, {
-        method: 'POST',
+        method: "POST",
         body: new FormData(form),
-        headers: { Accept: 'application/json' },
+        headers: { Accept: "application/json" },
       });
+      if (!response.ok) throw new Error(`Request failed (${response.status})`);
 
-      if (response.ok) {
-        form.reset();
-        showStatus('success', 'Message sent. Thank you! I’ll reply to your email soon.');
-      } else {
-        throw new Error('Request failed');
-      }
-    } catch (err) {
-      showStatus('error', 'The message could not be sent. Please try again, or email me directly at ta-seen@gmx.com.');
+      form.reset();
+      showStatus("success", "Message sent. Thank you! I’ll reply to your email soon.");
+    } catch (error) {
+      showStatus("error", "The message could not be sent. Please try again, or email me directly at ta-seen@gmx.com.");
     } finally {
       button.disabled = false;
       button.textContent = buttonText;
     }
   });
-})();
+}
 
 
-/* Highlights tabs: paste at the end of js/main.js.
-   One click listener on the menu. CSS does all the animation. */
+/* =============================================================================
+   STICKY HIGHLIGHTS: paste at the end of js/main.js
+   1. Tabs (click, arrow keys, Home, End)
+   2. Adds "is-stuck" to the menu while it is stuck under the header
+   3. After a tab change, brings the section back into view if you had
+      scrolled past its top (a shorter tab would leave you below the content)
+   ========================================================================== */
 (() => {
-  const menu = document.querySelector(".sc-nav");
-  if (!menu) return;
+  const section = document.querySelector(".hl-section");
+  if (!section) return;
 
-  const tabs = [...menu.querySelectorAll(".sc-tab")];
+  const nav = section.querySelector(".hl-nav");
+  const sentinel = section.querySelector(".hl-sentinel");
+  const tabs = [...nav.querySelectorAll(".hl-tab")];
+  const header = document.querySelector(".site-header");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const headerHeight = () => (header ? header.offsetHeight : 0);
+  const behavior = () => (reduceMotion.matches ? "auto" : "smooth");
+
+  /* ---------- 1. Tabs ---------- */
   function select(tab) {
-    tabs.forEach((t) => {
-      const isOn = t === tab;
-      t.setAttribute("aria-selected", isOn);
-      t.tabIndex = isOn ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !isOn;
+    tabs.forEach((item) => {
+      const isOn = item === tab;
+      item.setAttribute("aria-selected", String(isOn));
+      item.tabIndex = isOn ? 0 : -1;
+      document.getElementById(item.getAttribute("aria-controls")).hidden = !isOn;
     });
-    // Keep the chosen tab visible when the menu scrolls sideways on phones
-    tab.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+
+    // Slide the menu sideways so the chosen tab is centred (menu only, not the page)
+    const offset =
+      tab.getBoundingClientRect().left -
+      nav.getBoundingClientRect().left -
+      (nav.clientWidth - tab.offsetWidth) / 2;
+    nav.scrollBy({ left: offset, behavior: behavior() });
+
+    // If the top of the section is above the header, scroll back to it
+    const top = section.getBoundingClientRect().top;
+    if (top < headerHeight()) {
+      window.scrollTo({
+        top: window.scrollY + top - headerHeight(),
+        behavior: behavior(),
+      });
+    }
   }
 
-  menu.addEventListener("click", (event) => {
-    const tab = event.target.closest(".sc-tab");
+  nav.addEventListener("click", (event) => {
+    const tab = event.target.closest(".hl-tab");
     if (tab) select(tab);
   });
 
-  // Keyboard: arrow keys, Home and End move between tabs
-  menu.addEventListener("keydown", (event) => {
+  nav.addEventListener("keydown", (event) => {
     const now = tabs.indexOf(document.activeElement);
     if (now < 0) return;
 
@@ -285,7 +380,20 @@
 
     if (next === undefined) return;
     event.preventDefault();
-    tabs[next].focus();
+    tabs[next].focus({ preventScroll: true });
     select(tabs[next]);
   });
+
+  /* ---------- 2. "is-stuck" styling ---------- */
+  // The sentinel sits just above the menu. Once it has scrolled up behind the
+  // header, the menu is stuck.
+  if ("IntersectionObserver" in window && sentinel) {
+    new IntersectionObserver(
+      ([entry]) => {
+        const above = entry.boundingClientRect.top < headerHeight();
+        nav.classList.toggle("is-stuck", !entry.isIntersecting && above);
+      },
+      { rootMargin: `-${headerHeight()}px 0px 0px 0px` }
+    ).observe(sentinel);
+  }
 })();
