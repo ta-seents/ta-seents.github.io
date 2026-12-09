@@ -25,7 +25,7 @@
 
   --color-text: #ffffff;
   --color-heading: #ffffff;
-  --color-mint: #ffffff;
+  --color-mint: #c5ffe3;
 
   --color-page: #000000;
   --color-main: #0d0d0d;             /* header, buttons */
@@ -40,7 +40,7 @@ html[data-accent="springgreen"]    { --accent: #00ff7f; --hue-accent: 150; --sat
 html[data-accent="cornflowerblue"] { --accent: #6495ed; --hue-accent: 219; --sat-accent: 79%; }
 html[data-accent="teal"]           { --accent: #3fffd5; --hue-accent: 172; --sat-accent: 100%; }
 
-html[data-text="silver"] { --color-text: #c0c0c0; }
+html[data-text="silver"] { --color-text: #c5ffe3; }
 
 
 /* ===== 2. EVERYTHING BELOW FOLLOWS THE COLOURS ABOVE (no need to edit) ===== */

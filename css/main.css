@@ -29,7 +29,7 @@
   --font-main: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --header-height: 5.75rem;   /* phone/tablet: name above menu */
   --side-space: 1rem;         /* gap between content and screen edge */
-  --content-width: 70rem;     /* widest block of cards */
+  --content-width: 64rem;     /* widest block of cards */
   --speed: 0.25s;             /* hover effect speed */
   color-scheme: dark;
 }
@@ -205,7 +205,7 @@ address { font-style: normal; }
   justify-content: flex-end;
   gap: 1.5rem;
   width: 100%;
-  max-width: var(--content-width);
+  max-width: 78rem;
 }
 
 .hero__content { max-width: 43rem; text-align: center; }
