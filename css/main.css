@@ -205,7 +205,7 @@ address { font-style: normal; }
   justify-content: flex-end;
   gap: 1.5rem;
   width: 100%;
-  max-width: 78rem;
+  max-width: var(--content-width);
 }
 
 .hero__content { max-width: 43rem; text-align: center; }
