@@ -1,0 +1,147 @@
+/* =============================================================================
+   TA-SEEN PORTFOLIO: THEME  (black site, silver text, 4 accent colours)
+   Load order in index.html:  main.css  ->  theme.css  ->  work.css  ->  hex-effects.css
+
+   HOW TO CHANGE IT: edit the attributes on the <html> tag in index.html
+     <html lang="en" data-theme="black" data-accent="springgreen" data-text="silver" data-hero-filter="off">
+
+   data-theme="black"        black page, white headings (the only theme)
+   data-accent=""            springgreen | cornflowerblue | teal | (leave out = white)
+   data-text="silver"        silver body text (leave out = white)
+   data-hero-filter="off"    removes the glow around the hero photo (leave out to keep it)
+
+   NOT themed (they keep their own colours): the Expertise cards, the cards in the
+   Work section, and the contact form background.
+
+   Reload the page after changing an attribute (the moving dots read it once).
+   ========================================================================== */
+
+
+/* ===== 1. COLOURS (all hex) ===== */
+:root {
+  --accent: #ffffff;                 /* default accent = white */
+  --hue-accent: 0;                   /* the two numbers below are ONLY for the moving */
+  --sat-accent: 0%;                  /* dots and hexagons (js/main.js); keep them in step with --accent */
+
+  --color-text: #ffffff;
+  --color-heading: #ffffff;
+  --color-mint: #ffffff;
+
+  --color-page: #000000;
+  --color-main: #0d0d0d;             /* header, buttons */
+  --section-bg: #ffffff0a;           /* one simple see-through tint for every section */
+  --scroll-track: #000000;
+
+  --card-bg: #141414;                /* skills cards */
+  --edge-1: #262626;
+}
+
+html[data-accent="springgreen"]    { --accent: #00ff7f; --hue-accent: 150; --sat-accent: 100%; }
+html[data-accent="cornflowerblue"] { --accent: #6495ed; --hue-accent: 219; --sat-accent: 79%; }
+html[data-accent="teal"]           { --accent: #3fffd5; --hue-accent: 172; --sat-accent: 100%; }
+
+html[data-text="silver"] { --color-text: #c0c0c0; }
+
+
+/* ===== 2. EVERYTHING BELOW FOLLOWS THE COLOURS ABOVE (no need to edit) ===== */
+:root {
+  --color-neon: var(--accent);                                  /* highlighted words, focus */
+  --color-green: var(--accent);                                 /* glows */
+  --color-accent: var(--accent);                                /* borders */
+  --color-teal: color-mix(in srgb, var(--accent) 55%, #000);    /* whatsapp, hover borders */
+  --edge-2: color-mix(in srgb, var(--accent) 45%, #000);
+}
+
+
+/* ===== 3. TEXT ===== */
+/* html { scrollbar-color: var(--color-neon) var(--scroll-track); } */
+body { color: var(--color-text); }
+
+h1, h2,
+.section-title,
+.hero__greeting,
+.hero__title,
+.site-footer__title,
+.experience-copy h3,
+.info-text h3,
+.ts-contact__title,
+.ts-contact__info-title { color: var(--color-heading); }
+
+.hero__description,
+.experience-copy p,
+.info-text p { color: var(--color-text); }
+
+
+/* ===== 4. BACKGROUNDS ===== */
+.neon-background { background: #000000; }
+
+.expertise-section,
+.experience-section,
+.info-section,
+.hl-section,
+.site-footer { background: var(--section-bg); box-shadow: none; }
+
+
+/* ===== 5. PARTS THAT HAD FIXED COLOURS IN main.css ===== */
+
+/* Name in the header: white moving into the accent colour */
+.fx-lava {
+  background-image: linear-gradient(90deg, #ffffff, color-mix(in srgb, var(--accent) 55%, #fff), var(--accent), color-mix(in srgb, var(--accent) 55%, #fff), #ffffff);
+  background-size: 200% 100%;
+}
+
+/* Hero: soft glow behind the photo, fade-out mask removed */
+/* .hero__art img { -webkit-mask-image: none; mask-image: none; } */
+.hero__art::before { background: radial-gradient(color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); }
+
+/* Skills cards */
+.experience-card {
+  background:
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+    conic-gradient(from var(--angle), var(--edge-1), var(--edge-2), var(--edge-1), var(--edge-1)) border-box;
+}
+
+/* Mission cards: spinning outline in the accent */
+.info-card::before,
+.info-card::after { background: conic-gradient(from var(--angle), transparent 20%, var(--accent)) border-box; }
+
+/* Expertise cards keep their own colours and white text (not themed) */
+.expertise-card { color: #ffffff; }
+
+
+/* ===== 6. WORK SECTION: category buttons follow the accent, the cards keep their own colours ===== */
+html .hl-group__title {
+  color: #ffffff;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 70%, transparent),
+    0 0 1.25rem color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+
+/* ===== 7. HERO FILTER OPTION: <html data-hero-filter="off"> ===== */
+html[data-hero-filter="off"] .hero__art::before { display: none; }
+html[data-hero-filter="off"] .hero__art img { filter: none; -webkit-mask-image: none; mask-image: none; }
+html[data-hero-filter="off"] .hero__description { text-shadow: none; }
+
+
+/* ===== 8. LOADER AND CURSOR (html prefix = beats hex-effects.css, which loads later) ===== */
+html .page-loader {
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 32%),
+    #000000;
+}
+html .page-loader__mark { filter: drop-shadow(0 0 15px color-mix(in srgb, var(--accent) 25%, transparent)); }
+html .page-loader__mark circle { fill: var(--accent); }
+html .page-loader__hex { fill: color-mix(in srgb, var(--accent) 4%, transparent); }
+html .page-loader__hex--core { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+html .page-loader__hex--middle { stroke: var(--accent); }
+html .page-loader__caption { color: #ffffffa6; }
+html .page-loader__track { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+html .cursor {
+  background-color: color-mix(in srgb, var(--accent) 80%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, #000);
+  outline-color: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+html .cursor-ripple { box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 35%, transparent); }

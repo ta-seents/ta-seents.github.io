@@ -1,0 +1,195 @@
+/* =============================================================================
+   TA-SEEN PORTFOLIO — HEXAGON LOADER + CUSTOM CURSOR
+   Load this file AFTER css/main.css and css/theme.css.
+   ========================================================================== */
+
+
+/* ===== HEXAGON LOADING SCREEN ===== */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 24px;
+  color: var(--color-mint, #c5ffe3);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(0 103 99 / 22%), transparent 32%),
+    #03090d;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 550ms ease, visibility 550ms ease;
+}
+
+/* The loader appears only when JavaScript is available. */
+.js .page-loader { display: grid; }
+
+html.page-ready .page-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader__mark {
+  width: 122px;
+  height: 122px;
+  filter: drop-shadow(0 0 15px rgb(63 255 213 / 18%));
+}
+
+.page-loader__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.page-loader__hex {
+  fill: rgb(63 255 213 / 3%);
+  stroke: var(--color-neon, #3fffd5);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.page-loader__hex--outer {
+  opacity: 0.85;
+  animation: loader-spin 7s linear infinite;
+}
+
+.page-loader__hex--middle {
+  stroke: var(--color-green, #00f58b);
+  opacity: 0.75;
+  animation: loader-spin-back 5.5s linear infinite;
+}
+
+.page-loader__hex--core {
+  fill: rgb(63 255 213 / 9%);
+  stroke-width: 1.8;
+  animation: loader-breathe 1.8s ease-in-out infinite;
+}
+
+.page-loader__brand {
+  color: #fff;
+  font-family: var(--font-main, system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.page-loader__brand span { color: var(--color-neon, #3fffd5); }
+
+.page-loader__caption {
+  margin-top: -11px;
+  color: rgb(197 255 227 / 65%);
+  font-family: var(--font-main, system-ui, sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.page-loader__track {
+  width: 142px;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(63 255 213 / 16%);
+}
+
+.page-loader__track span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--color-neon, #3fffd5);
+  box-shadow: 0 0 10px var(--color-neon, #3fffd5);
+  animation: loader-progress 1.3s ease-in-out infinite;
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-spin-back {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes loader-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes loader-progress {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(345%); }
+}
+
+
+/* ===== CUSTOM CURSOR =====
+   The real cursor is hidden only on devices with a mouse or trackpad
+   (js adds "has-custom-cursor"). Phones and tablets keep touch as normal. */
+html.has-custom-cursor,
+html.has-custom-cursor * { cursor: none !important; }
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10001;                 /* above the loader */
+  width: 15px;
+  height: 15px;
+  background-color: hsl(var(--hue-accent, 172) var(--sat-accent, 100%) 50% / 80%);
+  border: 4px solid hsl(var(--hue-accent, 172) calc(var(--sat-accent, 100%) * 0.96) 19%);
+  /* outline: 4px solid hsl(var(--hue-accent, 172) var(--sat-accent, 100%) 51% / 15%); */
+  border-radius: 50%;
+  opacity: 0;                     /* hidden until the mouse first moves */
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.2s ease;
+}
+
+.cursor.is-visible { opacity: 1; }
+/* The press shrink is done in js (inside the transform), not with "scale" here */
+
+/* Touch devices: no custom cursor at all */
+@media (hover: none), (pointer: coarse) { .cursor { display: none; } }
+
+
+/* ===== CLICK RIPPLE: two rings that grow and fade (created by js on click) ===== */
+.cursor-ripple {
+  position: fixed;
+  z-index: 10000;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+  border: 2px solid var(--color-neon, #3fffd5);
+  border-radius: 50%;
+  box-shadow: 0 0 12px hsl(var(--hue-accent, 172) var(--sat-accent, 100%) 60% / 35%);
+  pointer-events: none;
+  animation: cursor-ripple 650ms ease-out forwards;
+}
+
+.cursor-ripple::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--color-neon, #3fffd5);
+  border-radius: 50%;
+  animation: cursor-ripple-inner 650ms ease-out 90ms backwards;
+}
+
+@keyframes cursor-ripple {
+  from { scale: 0.15; opacity: 0.9; }
+  to   { scale: 1;    opacity: 0; }
+}
+
+@keyframes cursor-ripple-inner {
+  from { scale: 0.4; opacity: 0.8; }
+  to   { scale: 0.75; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ripple { display: none; }
+}

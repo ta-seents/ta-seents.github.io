@@ -5,7 +5,7 @@
    CONTENTS
    1. Footer year
    2. Pause animations that are off screen
-   3. Neon background (dots and hexagons)
+   3. Neon background (dots, roaming dots and hexagons)
    4. Contact form
    5. Highlights tabs
    6. Start everything (put // in front of a line to switch that part off)
@@ -50,12 +50,17 @@ function initNeonBackground() {
 
   // ---- SETTINGS: change these to adjust the look ----
   const SETTINGS = {
-    areaPerDot: 35000,        // smaller number = more dots
+    hexagonStyle: "filled",  // "outline" = lines only | "filled" = full hexagons
+                              // (can also be set in the page: <html data-hex-style="filled">)
+    areaPerDot: 150000,        // smaller number = more dots
     areaPerHexagon: 180000,   // smaller number = more hexagons
-    dotColors: [180, 210],    // colour "hue": 0 red, 120 green, 240 blue
-    hexagonColors: [178, 220],
+    roamingDots: 0,           // a few extra dots that travel around (phones show half)
+    // Colours are "hue" numbers RELATIVE to --hue-accent in css/theme.css,
+    // so changing the theme hue recolours the background too.
+    dotColors: [8, 38],
+    hexagonColors: [6, 48],
     speed: 1,                 // 0.5 = half speed, 2 = double speed
-    brightness: 0.7,          // 1 = original brightness, lower = dimmer (very dark look)
+    brightness: 0.3,          // 1 = original brightness, lower = dimmer (very dark look)
   };
   // ---------------------------------------------------
 
@@ -63,9 +68,17 @@ function initNeonBackground() {
   const smallScreen = window.matchMedia("(max-width: 39.99rem), (pointer: coarse)");
   const TAU = Math.PI * 2;
   const FRAME_MS = 1000 / 60;
-  const GLOW = 9;   // glow radius in pixels
+  const GLOW = 6;   // glow radius in pixels
 
-  let width = 0, height = 0, dots = [], hexagons = [], animationId = 0, resizeId = 0, lastTime = 0;
+  // The theme hue is read once when the page loads (reload after changing it)
+  const themeStyle = getComputedStyle(document.documentElement);
+  const themeHue = parseFloat(themeStyle.getPropertyValue("--hue-accent")) || 172;
+  const parsedSat = parseFloat(themeStyle.getPropertyValue("--sat-accent"));   // 0% = black / white / grey
+  const themeSat = Number.isNaN(parsedSat) ? 100 : parsedSat;
+
+  const hexStyle = () => document.documentElement.dataset.hexStyle || SETTINGS.hexagonStyle;
+
+  let width = 0, height = 0, dots = [], roamers = [], hexagons = [], animationId = 0, resizeId = 0, lastTime = 0;
 
   const random = (min, max) => min + Math.random() * (max - min);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -78,8 +91,8 @@ function initNeonBackground() {
     picture.width = picture.height = GLOW * 2;
     const ctx = picture.getContext("2d");
     const fade = ctx.createRadialGradient(GLOW, GLOW, 0, GLOW, GLOW, GLOW);
-    fade.addColorStop(0, `hsla(${hue}, 100%, 72%, 1)`);
-    fade.addColorStop(1, `hsla(${hue}, 100%, 72%, 0)`);
+    fade.addColorStop(0, `hsla(${hue}, ${themeSat}%, 72%, 1)`);
+    fade.addColorStop(1, `hsla(${hue}, ${themeSat}%, 72%, 0)`);
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, GLOW * 2, GLOW * 2);
     return (glows[hue] = picture);
@@ -90,9 +103,10 @@ function initNeonBackground() {
     const scale = smallScreen.matches ? 0.6 : 1;   // fewer shapes on phones
     const dotCount = Math.round(Math.min(90, Math.max(20, area / SETTINGS.areaPerDot)) * scale);
     const hexagonCount = Math.round(Math.min(24, Math.max(5, area / SETTINGS.areaPerHexagon)) * scale);
+    const roamerCount = Math.round(SETTINGS.roamingDots * (smallScreen.matches ? 0.5 : 1));
 
     dots = Array.from({ length: dotCount }, () => {
-      const hue = pick(SETTINGS.dotColors);
+      const hue = themeHue + pick(SETTINGS.dotColors);
       return {
         x: random(0, width),
         y: random(0, height),
@@ -101,7 +115,22 @@ function initNeonBackground() {
         moveY: random(-0.12, 0.12),
         blinkSpeed: random(0.001, 0.003),
         blinkStart: random(0, TAU),
-        color: `hsl(${hue}, 100%, 72%)`,
+        color: `hsl(${hue}, ${themeSat}%, 72%)`,
+        glow: glowFor(hue),
+      };
+    });
+
+    // Roaming dots: faster, steady (no blinking), and they slowly change direction
+    roamers = Array.from({ length: roamerCount }, () => {
+      const hue = themeHue + pick(SETTINGS.dotColors);
+      return {
+        x: random(0, width),
+        y: random(0, height),
+        radius: random(2, 3),
+        angle: random(0, TAU),
+        speed: random(0.35, 0.7),
+        turn: random(-0.015, 0.015),
+        color: `hsl(${hue}, ${themeSat}%, 72%)`,
         glow: glowFor(hue),
       };
     });
@@ -114,7 +143,7 @@ function initNeonBackground() {
       turn: random(-0.002, 0.002),
       pulseStart: random(0, TAU),
       opacity: random(0.08, 0.18),
-      color: `hsl(${pick(SETTINGS.hexagonColors)}, 100%, 70%)`,
+      color: `hsl(${themeHue + pick(SETTINGS.hexagonColors)}, ${themeSat}%, 70%)`,
     }));
   }
 
@@ -132,6 +161,18 @@ function initNeonBackground() {
     pen.fill();
   }
 
+  function drawRoamer(dot) {
+    const alpha = 0.85 * SETTINGS.brightness;
+
+    pen.globalAlpha = alpha * 0.6;
+    pen.drawImage(dot.glow, dot.x - GLOW * 1.5, dot.y - GLOW * 1.5, GLOW * 3, GLOW * 3);   // bigger soft glow
+    pen.globalAlpha = alpha;
+    pen.fillStyle = dot.color;
+    pen.beginPath();
+    pen.arc(dot.x, dot.y, dot.radius, 0, TAU);
+    pen.fill();
+  }
+
   function drawHexagon(hexagon, time) {
     const glow = Math.abs(Math.sin(time * 0.001 + hexagon.pulseStart));
     const alpha = (hexagon.opacity + glow * 0.08) * SETTINGS.brightness;
@@ -142,6 +183,14 @@ function initNeonBackground() {
       pen.lineTo(hexagon.x + Math.cos(angle) * hexagon.size, hexagon.y + Math.sin(angle) * hexagon.size);
     }
     pen.closePath();
+
+    // "filled" style: a soft solid hexagon behind the lines
+    if (hexStyle() === "filled") {
+      pen.fillStyle = hexagon.color;
+      pen.globalAlpha = alpha * 0.55;
+      pen.fill();
+    }
+
     pen.strokeStyle = hexagon.color;
     pen.globalAlpha = alpha * 0.4;
     pen.lineWidth = 6;
@@ -155,6 +204,7 @@ function initNeonBackground() {
     pen.clearRect(0, 0, width, height);
     hexagons.forEach((hexagon) => drawHexagon(hexagon, time));
     dots.forEach((dot) => drawDot(dot, time));
+    roamers.forEach(drawRoamer);
   }
 
   // "step" is 1 for a 60 fps frame, 2 for a 30 fps frame, and so on
@@ -166,6 +216,19 @@ function initNeonBackground() {
       dot.y += dot.moveY * amount;
 
       // A dot leaving one side comes back on the opposite side
+      if (dot.x < -10) dot.x = width + 10;
+      else if (dot.x > width + 10) dot.x = -10;
+      if (dot.y < -10) dot.y = height + 10;
+      else if (dot.y > height + 10) dot.y = -10;
+    });
+
+    roamers.forEach((dot) => {
+      // Now and then pick a new gentle curve, so the path wanders
+      if (Math.random() < 0.01 * step) dot.turn = random(-0.025, 0.025);
+      dot.angle += dot.turn * amount;
+      dot.x += Math.cos(dot.angle) * dot.speed * amount;
+      dot.y += Math.sin(dot.angle) * dot.speed * amount;
+
       if (dot.x < -10) dot.x = width + 10;
       else if (dot.x > width + 10) dot.x = -10;
       if (dot.y < -10) dot.y = height + 10;
@@ -223,6 +286,13 @@ function initNeonBackground() {
     resizeId = requestAnimationFrame(resize);
   });
   reduceMotion.addEventListener("change", start);
+
+  // Switch the hexagon style at any time, e.g. in the browser console:
+  //   setHexagonStyle("filled")   or   setHexagonStyle("outline")
+  window.setHexagonStyle = (style) => {
+    document.documentElement.dataset.hexStyle = style === "filled" ? "filled" : "outline";
+    if (reduceMotion.matches) draw(0);
+  };
 
   resize();
   start();
@@ -310,12 +380,14 @@ function initContactForm() {
    a) Tabs: click, arrow keys, Home, End
    b) Adds "is-stuck" to the menu while it is stuck under the header
    c) After a tab change, brings the section back into view if you had scrolled
-      past its top (a shorter tab would leave you below the content) ===== */
+      past its top (a shorter tab would leave you below the content)
+   NOTE: needs the tab markup (.hl-nav, .hl-tab, .hl-sentinel, .hl-panel).
+   The current Work section has none, so this safely does nothing until you add it back. ===== */
 function initHighlights() {
   const section = document.querySelector(".hl-section");
-  if (!section) return;
+  const nav = section && section.querySelector(".hl-nav");
+  if (!section || !nav) return;
 
-  const nav = section.querySelector(".hl-nav");
   const sentinel = section.querySelector(".hl-sentinel");
   const tabs = [...nav.querySelectorAll(".hl-tab")];
   const header = document.querySelector(".site-header");

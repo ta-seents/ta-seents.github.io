@@ -1,7 +1,6 @@
 <!doctype html>
-<html lang="en">
-
-<head>
+<html lang="en" data-theme="white" data-accent="teal" data-text="silver">
+  <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#040713">
@@ -9,14 +8,53 @@
     content="Ta-Seen Tahmid — independent researcher and web developer. Explore research, skills, projects, and contact information.">
   <meta name="author" content="Ta-Seen Tahmid">
   <title>Ta-Seen Tahmid | Researcher &amp; Web Developer</title>
+  <script>document.documentElement.classList.add("js");</script>
 
   <link rel="icon" type="image/gif" href="img/fav.gif">
   <link rel="stylesheet" href="css/fontAwesome.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/hex-effects.css">
   <script src="js/main.js" defer></script>
+  <script src="js/hex-effects.js" defer></script>
+
 </head>
 
 <body>
+  <div class="page-loader" id="page-loader" role="status" aria-label="Loading website">
+    <div class="page-loader__mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" focusable="false">
+        <polygon class="page-loader__hex page-loader__hex--outer" points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5">
+        </polygon>
+        <polygon class="page-loader__hex page-loader__hex--middle"
+          points="50,15 80.3,32.5 80.3,67.5 50,85 19.7,67.5 19.7,32.5"></polygon>
+        <polygon class="page-loader__hex page-loader__hex--core" points="50,30 67.3,40 67.3,60 50,70 32.7,60 32.7,40">
+        </polygon>
+        <circle cx="50" cy="50" r="3" fill="#3fffd5"></circle>
+      </svg>
+    </div>
+    <p class="page-loader__brand">TA-SEEN <span>TAHMID</span></p>
+    <p class="page-loader__caption">Loading portfolio</p>
+    <div class="page-loader__track" aria-hidden="true"><span></span></div>
+  </div>
+
+
+  <div class="cursor"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Decorative animated background, hidden from assistive technology -->
@@ -26,20 +64,21 @@
   <header class="site-header" id="top">
     <div class="site-header__inner">
       <a class="brand" href="#home" aria-label="Ta-Seen Tahmid — home">
-        <img class="brand__image" src="img/author_01.webp" alt="" width="50" height="50">
+        <!-- <img class="brand__image" src="img/author_01.webp" alt="" width="50" height="50"> -->
         <span class="brand__name fx-lava">TA-SEEN TAHMID</span>
       </a>
 
       <nav class="site-nav" aria-label="Main navigation">
         <ul class="site-nav__list">
-          <li><a class="site-nav__link" href="#home">Home</a></li>
+          <li><a class="site-nav__link" href="#home">About</a></li>
           <li><a class="site-nav__link" href="#expertise">Expertise</a></li>
-          <li><a class="site-nav__link" href="#work">Projects</a></li>
+          <li><a class="site-nav__link" href="#skills">Skills</a></li>
+          <li><a class="site-nav__link" href="#highlights">Works</a></li>
           <li><a class="site-nav__link" href="#contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a class="site-header__email" href="mailto:ta-seen@gmx.com">ta-seen@gmx.com</a>
+      <a class="site-header__email" href="mailto:ta-seen@gmx.com"><i class="fa fa-envelope" aria-hidden="true"></i> ta-seen@gmx.com</a>
     </div>
   </header>
 
@@ -73,11 +112,16 @@
 
           <!-- Social links: replace each # with your profile address -->
           <ul class="social-links" aria-label="Social profiles">
-            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
-            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook"
+                  aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter"
+                  aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"
+                  aria-hidden="true"></i></a></li>
+            <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a>
+            </li>
+            <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+            </li>
           </ul>
         </div>
 
@@ -147,7 +191,7 @@
     </section>
 
     <!-- ===== SKILLS CARDS ===== -->
-    <section class="experience-section" aria-labelledby="skills-title">
+    <section class="experience-section" aria-labelledby="skills-title" id="skills">
       <div class="experience-wrap">
         <h2 class="section-title section-title--spaced" id="skills-title">My skills</h2>
 
@@ -252,49 +296,14 @@
           <div class="info-icon" aria-hidden="true">🤝</div>
           <div class="info-text">
             <h3>COORDINATION</h3>
-            <p>Seeking to support projects and research work while growing into team coordination and leadership roles.</p>
+            <p>Seeking to support projects and research work while growing into team coordination and leadership roles.
+            </p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ===== WORK SHOWCASE: copy one <figure> to add a screenshot, then update the "08 Screens" number ===== -->
-    <section class="showcase" id="work" aria-labelledby="showcase-title">
-      <div class="showcase__head">
-        <div>
-          <h2 class="showcase__title" id="showcase-title">WORK SHOWCASE</h2>
-          <p>A selection of website and design projects</p>
-        </div>
-        <span class="showcase__pill">08 Screens</span>
-      </div>
 
-      <div class="showcase__grid">
-        <figure class="showcase__item">
-          <img src="img/Book-1.webp" alt="Book formatting and layout design" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/m5.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/9.webp" alt="Furniture store website" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/speed%202.webp" alt="Website speed optimization" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/8.webp" alt="Clothing and furniture store website pages" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/slide.jpg" alt="Search engine optimization report" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/eco%202.webp" alt="Collection of web designs" loading="lazy" decoding="async">
-        </figure>
-        <figure class="showcase__item">
-          <img src="img/ppt.webp" alt="PowerPoint presentation slides" loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </section>
 
     <!-- ===== HIGHLIGHTS: tabs for research, jobs, qualifications, books, websites, workshops, education =====
          TO ADD AN ITEM: copy one <article class="hl-card"> and paste it under the
@@ -303,11 +312,12 @@
          on the tab button AND its panel, or on a single card.
          The tab buttons and the panels are in the same order. Keep it that way.
          The menu sticks under the header while you are inside this section. -->
-    <section class="hl-section" id="highlights" aria-label="Research, jobs, qualifications, books, websites, workshops and education">
+    <section class="hl-section" id="highlights"
+      aria-label="Research, jobs, qualifications, books, websites, workshops and education">
       <div class="hl-wrap">
 
-      <!-- Used by the script to know when the menu is stuck under the header -->
-      <div class="hl-sentinel" aria-hidden="true"></div>
+        <!-- Used by the script to know when the menu is stuck under the header -->
+        <div class="hl-sentinel" aria-hidden="true"></div>
 
 
         <!-- Menu: aria-controls must match the panel id -->
@@ -329,7 +339,8 @@
         </div>
 
         <!-- ===== RESEARCH ===== -->
-        <div class="hl-panel hl-orange" id="hl-panel-research" role="tabpanel" aria-labelledby="hl-tab-research" tabindex="0">
+        <div class="hl-panel hl-orange" id="hl-panel-research" role="tabpanel" aria-labelledby="hl-tab-research"
+          tabindex="0">
           <article class="hl-card">
             <div class="hl-head">
               <span class="hl-date">Qualitative Paper</span>
@@ -338,7 +349,8 @@
             </div>
             <div class="hl-body">
               <p>The Safety of Allegory in <em>Piers Plowman</em> and the Consequences of Wycliffe’s Writings.</p>
-              <a class="hl-link" target="_blank" rel="noopener" href="https://doi.org/10.54536/ajlp.v1i1.8919">Read paper</a>
+              <a class="hl-link" target="_blank" rel="noopener" href="https://doi.org/10.54536/ajlp.v1i1.8919">Read
+                paper</a>
             </div>
           </article>
 
@@ -382,7 +394,8 @@
         </div>
 
         <!-- ===== JOBS ===== -->
-        <div class="hl-panel hl-violet" id="hl-panel-jobs" role="tabpanel" aria-labelledby="hl-tab-jobs" tabindex="0" hidden>
+        <div class="hl-panel hl-violet" id="hl-panel-jobs" role="tabpanel" aria-labelledby="hl-tab-jobs" tabindex="0"
+          hidden>
           <article class="hl-card">
             <div class="hl-head">
               <span class="hl-date">Sep 2024 – Dec 2024</span>
@@ -399,8 +412,8 @@
         </div>
 
         <!-- ===== QUALIFICATIONS ===== -->
-        <div class="hl-panel hl-gold" id="hl-panel-qualifications" role="tabpanel" aria-labelledby="hl-tab-qualifications"
-          tabindex="0" hidden>
+        <div class="hl-panel hl-gold" id="hl-panel-qualifications" role="tabpanel"
+          aria-labelledby="hl-tab-qualifications" tabindex="0" hidden>
           <article class="hl-card hl-pink">
             <div class="hl-head">
               <span class="hl-date">Course</span>
@@ -443,7 +456,8 @@
         </div>
 
         <!-- ===== BOOKS ===== -->
-        <div class="hl-panel hl-green" id="hl-panel-books" role="tabpanel" aria-labelledby="hl-tab-books" tabindex="0" hidden>
+        <div class="hl-panel hl-green" id="hl-panel-books" role="tabpanel" aria-labelledby="hl-tab-books" tabindex="0"
+          hidden>
           <article class="hl-card hl-violet">
             <div class="hl-head">
               <span class="hl-date">Contributor</span>
@@ -474,8 +488,8 @@
         </div>
 
         <!-- ===== WEBSITES ===== -->
-        <div class="hl-panel hl-blue" id="hl-panel-websites" role="tabpanel" aria-labelledby="hl-tab-websites" tabindex="0"
-          hidden>
+        <div class="hl-panel hl-blue" id="hl-panel-websites" role="tabpanel" aria-labelledby="hl-tab-websites"
+          tabindex="0" hidden>
           <article class="hl-card hl-green">
             <div class="hl-head">
               <span class="hl-date">Personal</span>
@@ -518,7 +532,8 @@
         </div>
 
         <!-- ===== WORKSHOPS & EVENTS ===== -->
-        <div class="hl-panel hl-pink" id="hl-panel-events" role="tabpanel" aria-labelledby="hl-tab-events" tabindex="0" hidden>
+        <div class="hl-panel hl-pink" id="hl-panel-events" role="tabpanel" aria-labelledby="hl-tab-events" tabindex="0"
+          hidden>
           <article class="hl-card">
             <div class="hl-head">
               <span class="hl-date">February 2025</span>
@@ -536,8 +551,8 @@
         </div>
 
         <!-- ===== EDUCATION ===== -->
-        <div class="hl-panel hl-gold" id="hl-panel-education" role="tabpanel" aria-labelledby="hl-tab-education" tabindex="0"
-          hidden>
+        <div class="hl-panel hl-gold" id="hl-panel-education" role="tabpanel" aria-labelledby="hl-tab-education"
+          tabindex="0" hidden>
           <article class="hl-card hl-violet">
             <div class="hl-head">
               <span class="hl-date">2026</span>
@@ -669,11 +684,16 @@
 
         <!-- Social links: replace each # with your profile address -->
         <ul class="social-links social-links--footer" aria-label="Social profiles">
-          <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
-          <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
-          <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-          <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a></li>
-          <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="Facebook"><i class="fa fa-facebook"
+                aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="Twitter"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+          </li>
+          <li><a class="social-link" href="#" aria-label="LinkedIn"><i class="fa fa-linkedin"
+                aria-hidden="true"></i></a></li>
+          <li><a class="social-link" href="#" aria-label="RSS feed"><i class="fa fa-rss" aria-hidden="true"></i></a>
+          </li>
+          <li><a class="social-link" href="#" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+          </li>
         </ul>
       </section>
 
