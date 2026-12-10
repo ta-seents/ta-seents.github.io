@@ -27,7 +27,7 @@
   --color-page: #040713;      /* page background */
   --color-white: #fff;
   --font-main: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --header-height: 5.75rem;   /* phone/tablet: name above menu */
+  --header-height: 6rem;   /* phone/tablet: name above menu */
   --side-space: 1rem;         /* gap between content and screen edge */
   --content-width: 64rem;     /* widest block of cards */
   --speed: 0.25s;             /* hover effect speed */
@@ -127,7 +127,7 @@ address { font-style: normal; }
 }
 
 .brand { display: flex; align-items: center; gap: 0.6rem; }
-/* .brand__image { width: 2.5rem; height: 2.5rem; border: 2px solid var(--color-accent); border-radius: 50%; } */
+.brand__image { width: 2.5rem; height: 2.5rem; }
 .brand__name { font-family: Arial, "Helvetica Neue", sans-serif; font-size: 1.1rem; font-weight: 800; white-space: nowrap; }
 
 /* Name with a slowly moving colour gradient inside the letters */
@@ -181,17 +181,17 @@ address { font-style: normal; }
 
   .site-header__email {
     display: block;
-    padding: 0.4rem 0.75rem;
-    border: 2px solid var(--color-accent);
+    padding: 0.2rem 0.5rem;
+    border: 2px solid var(--color-white);
     border-radius: 2rem;
-    color: var(--color-white);
-    background: var(--color-black);
+    color: black;
+    background: var(--color-white);
     font-size: 0.8rem;
     font-weight: 700;
     transition: color var(--speed), background-color var(--speed);
     letter-spacing: 0.06em;
   }
-  .site-header__email:hover { color: black; background: var(--color-accent); }
+  .site-header__email:hover { color: var(--color-accent); background: none; }
 }
 
 
@@ -278,9 +278,13 @@ address { font-style: normal; }
 
 .button {
   padding: 0.6rem 1.4rem;
-  border: 2px solid var(--color-accent);
-  border-radius: 0.4rem;
-  background: var(--color-main);
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  border-left: 1px solid var(--color-accent);
+  border-right: 1px solid var(--color-accent);
+  border-radius: 5.4rem;
+  background: var(--color-accent);
+  color: var(--color-main);
   font-size: 0.875rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -289,20 +293,22 @@ address { font-style: normal; }
 .button:hover { color: var(--color-neon); background: rgb(0 0 0 / 35%); }
 
 .button--outline { border-color: var(--color-neon); color: var(--color-neon); background: rgb(0 0 0 / 35%); }
-.button--outline:hover { color: var(--color-white); background: var(--color-main); }
+.button--outline:hover { background: var(--color-accent);
+  color: var(--color-main); }
 
 .social-link {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 2px solid var(--color-accent);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--color-teal);
   border-radius: 50%;
-  background: var(--color-page);
-  font-size: 1.05rem;
-  transition: border-color var(--speed), background-color var(--speed);
+  background: var(--color-white);
+  color: var(--color-main);
+  font-size: 1.25rem;
+  transition: border-color var(--speed), background-color var(--speed), color var(--speed);
 }
-.social-link:hover { border-color: var(--color-green); background: var(--color-main); }
+.social-link:hover { border-color: var(--color-accent); background: var(--color-main);color: var(--color-accent); }
 
 @media (min-width: 62rem) {
   .hero__actions,
@@ -322,12 +328,13 @@ address { font-style: normal; }
   height: 3rem;
   border: 3px solid var(--color-white);
   border-radius: 50%;
-  background: var(--color-teal);
+  background:  #032d2f;
+  color : white;
   box-shadow: 0 0.6rem 1.25rem rgb(0 0 0 / 55%);
   font-size: 1.5rem;
   transition: background-color var(--speed), transform var(--speed);
 }
-.whatsapp-button:hover { background: var(--color-accent); transform: translateY(-3px); }
+.whatsapp-button:hover { background: var(--color-teal); transform: translateY(-3px); }
 
 @media (min-width: 40rem) {
   .whatsapp-button { width: 3.5rem; height: 3.5rem; font-size: 1.75rem; }
@@ -350,16 +357,16 @@ address { font-style: normal; }
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  padding: 2.5rem 1.25rem;
+  padding: 2rem 1rem;
   border: 2px solid var(--color-white);
   border-radius: 1.125rem;
-  font-size: 0.95rem;
+  font-size: 0.90rem;
   text-align: center;
   transition: transform var(--speed), filter var(--speed);
 }
 .expertise-card:hover { filter: brightness(1.3); transform: translateY(-3px); }
-.expertise-card img { width: auto; height: 4.375rem; object-fit: contain; }
-.expertise-card h3 { margin-bottom: 0.5rem; font-size: 1.35rem; line-height: 1.35; text-transform: uppercase; }
+.expertise-card img { width: auto; height: 3rem; object-fit: contain; }
+.expertise-card h3 { margin-bottom: 0.5rem; font-size: 1.2rem; line-height: 1.35; text-transform: uppercase; }
 
 .expertise-card--research    { background: #01744e; }
 .expertise-card--leadership  { background: #93011e; }
@@ -377,7 +384,7 @@ address { font-style: normal; }
   font-weight: 800;
   transition: color var(--speed), background-color var(--speed);
 }
-.skill-list li:hover { color: var(--color-white); background: var(--color-accent); }
+.skill-list li:hover { color: var(--color-white); background: var(--color-teal); }
 
 @media (min-width: 40rem) {
   .expertise-grid { grid-template-columns: repeat(2, 1fr); }
@@ -612,7 +619,23 @@ address { font-style: normal; }
 }
 .site-footer__contact a:hover { color: var(--color-neon); }
 
-.social-links--footer { justify-content: flex-start; }
+.social-link--foot {
+  color: var(--color-main); 
+  display: grid;
+  border: 2px solid var(--color-white);
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-white);
+  font-size: 1.25rem;
+  padding: 0.1rem;
+  transition: border-color var(--speed), background-color var(--speed), color var(--speed);
+}
+.social-link--foot:hover { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-main); }
+
+
+.social-link--footer { display: flex; flex-wrap: wrap; justify-content: start; gap: 0.65rem; margin-top: 1.25rem; }
 
 .site-footer__bottom {
   padding: 1.25rem var(--side-space);
@@ -897,7 +920,7 @@ address { font-style: normal; }
 
 
 /* ===== 15. REDUCED MOTION: visitors who ask their device for less motion get none ===== */
-@media (prefers-reduced-motion: reduce) {
+/* @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+} */
