@@ -781,7 +781,7 @@ address { font-style: normal; }
 }
 
 /* ---------- Panel ---------- */
-.hl-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.hl-panel { display: grid; grid-template-columns: 1fr ; gap: 1rem; }
 .hl-panel[hidden] { display: none; }
 
 /* ---------- Card ---------- */
